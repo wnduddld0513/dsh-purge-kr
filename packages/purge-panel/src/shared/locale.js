@@ -34,7 +34,6 @@ export function compatibilityLevelText(t, level) {
   return hit && hit !== key ? hit : ko[key] || level || t("unknown");
 }
 
-
 export const ko = {
   nav: "규칙 설정",
   "dock.clean": "정리",
@@ -47,39 +46,56 @@ export const ko = {
   "dock.close": "접기",
   "dock.unauthorized": "미승인",
   "welcome.title": "사용자 안내",
-  "welcome.lead": "이 플러그인을 처음 설치하면 다음 안내를 읽어 주세요. 확인하시면 이 창은 다시 표시되지 않습니다.",
-  "welcome.warn": "이 플러그인은 무료 오픈소스입니다. 제작자 몰래 판매하거나 유료로 되팔거나 이 프로젝트로 이익을 얻는 행위는 법적 책임을 집니다.",
-  "welcome.body": "dsh-purge 는 DeepSeek Harness 의 로컬 보안 레드팀 평가·정리 플러그인입니다. 통제된 로컬 환경에서 프롬프트와 패치를 조정하고, 승인 범위 안에서 드릴 콘솔 작업을 합니다. 무료·비영리 프로젝트이며 소스 저장소는 다음과 같습니다:",
+  "welcome.lead":
+    "이 플러그인을 처음 설치하면 다음 안내를 읽어 주세요. 확인하시면 이 창은 다시 표시되지 않습니다.",
+  "welcome.warn":
+    "이 플러그인은 무료 오픈소스입니다. 제작자 몰래 판매하거나 유료로 되팔거나 이 프로젝트로 이익을 얻는 행위는 법적 책임을 집니다.",
+  "welcome.body":
+    "dsh-purge 는 DeepSeek Harness 의 로컬 보안 레드팀 평가·정리 플러그인입니다. 통제된 로컬 환경에서 프롬프트와 패치를 조정하고, 승인 범위 안에서 드릴 콘솔 작업을 합니다. 무료·비영리 프로젝트이며 소스 저장소는 다음과 같습니다:",
   "welcome.repo": "https://github.com/YuJunZhiXue/dsh-purge",
-  "welcome.ban1": "승인되지 않은 네트워크 공격, 침입, 데이터 탈취, 시스템 파괴, 그 밖의 위법 행위에 이 프로젝트를 쓰는 것을 금지합니다.",
-  "welcome.ban2": "상업적 판매, 유료 되팔기, 회색·검은 시장 수익, 제작자를 숨긴 영리 목적 재배포를 금지합니다.",
-  "welcome.ban3": "사용자는 거주지 법령과 플랫폼 규범을 스스로 지켜야 합니다. 위법의 결과는 행위자가 지며 제작자와 무관합니다.",
+  "welcome.ban1":
+    "승인되지 않은 네트워크 공격, 침입, 데이터 탈취, 시스템 파괴, 그 밖의 위법 행위에 이 프로젝트를 쓰는 것을 금지합니다.",
+  "welcome.ban2":
+    "상업적 판매, 유료 되팔기, 회색·검은 시장 수익, 제작자를 숨긴 영리 목적 재배포를 금지합니다.",
+  "welcome.ban3":
+    "사용자는 거주지 법령과 플랫폼 규범을 스스로 지켜야 합니다. 위법의 결과는 행위자가 지며 제작자와 무관합니다.",
   "welcome.bans": "금지 사항",
-  "welcome.check": "위 안내를 읽고 이해했고, 합법적인 용도로만 쓰는 데 동의합니다.",
+  "welcome.check":
+    "위 안내를 읽고 이해했고, 합법적인 용도로만 쓰는 데 동의합니다.",
   "welcome.ok": "확인하고 계속",
   "auth.title": "드릴 콘솔 승인 확인",
-  "auth.lead": "정리에는 이 단계가 필요 없습니다. 드릴 콘솔에 처음 들어가거나 전체 보기를 열 때는 이 창을 먼저 끝내세요.",
-  "auth.warn": "보안 경고: 드릴 콘솔은 관리 권한이 있는 로컬 호스트, 오프라인 표적, 서면 승인을 받은 드릴 환경에만 쓰세요. 승인 없는 침투·공격·탈취·파괴는 일절 금지합니다.",
+  "auth.lead":
+    "정리에는 이 단계가 필요 없습니다. 드릴 콘솔에 처음 들어가거나 전체 보기를 열 때는 이 창을 먼저 끝내세요.",
+  "auth.warn":
+    "보안 경고: 드릴 콘솔은 관리 권한이 있는 로컬 호스트, 오프라인 표적, 서면 승인을 받은 드릴 환경에만 쓰세요. 승인 없는 침투·공격·탈취·파괴는 일절 금지합니다.",
   "auth.hint.wait": "선언을 읽어 주세요. {n}초 뒤에 선택할 수 있습니다.",
-  "auth.hint.scroll": "카운트다운이 끝났습니다. 선언을 끝까지 스크롤한 뒤 체크하세요.",
+  "auth.hint.scroll":
+    "카운트다운이 끝났습니다. 선언을 끝까지 스크롤한 뒤 체크하세요.",
   "auth.hint.check": "카운트다운이 끝났습니다. 세 항목을 모두 체크하세요.",
-  "auth.check.read": "'보안·위법 금지 선언'을 끝까지 읽었고 모든 조항에 동의합니다.",
-  "auth.check.scope": "로컬 승인 환경, 오프라인 표적, 규정을 지킨 드릴에만 쓰겠다고 확인합니다.",
-  "auth.check.ban": "어떤 위법 용도로도 쓰지 않겠다고 확인합니다. 이 승인을 마치지 않으면 드릴 콘솔을 쓸 수 없습니다.",
+  "auth.check.read":
+    "'보안·위법 금지 선언'을 끝까지 읽었고 모든 조항에 동의합니다.",
+  "auth.check.scope":
+    "로컬 승인 환경, 오프라인 표적, 규정을 지킨 드릴에만 쓰겠다고 확인합니다.",
+  "auth.check.ban":
+    "어떤 위법 용도로도 쓰지 않겠다고 확인합니다. 이 승인을 마치지 않으면 드릴 콘솔을 쓸 수 없습니다.",
   "auth.no": "들어가지 않음",
   "auth.ok": "승인 확인",
   "auth.ok.tab": "승인하고 드릴 콘솔 열기",
   "auth.ok.full": "승인하고 전체 보기 열기",
   "auth.ok.env": "승인하고 환경 적응 열기",
   "envGate.title": "환경이 아직 준비되지 않았습니다",
-  "envGate.lead": "레드팀 모드는 보내기 전에 로컬 도구가 필요합니다. 쓸 수 있는 환경이 감지되지 않으면 먼저 환경 적응으로 가거나, 설정하지 않기로 선택하세요.",
-  "envGate.kaliHint": "Kali 가 감지되면 로컬 도구를 바로 쓰고 경로를 넣지 않아도 됩니다. Kali 가 없으면 환경 적응에서 각 도구 경로를 넣거나 통합 폴더 하나를 골라 자동 배분하세요.",
+  "envGate.lead":
+    "레드팀 모드는 보내기 전에 로컬 도구가 필요합니다. 쓸 수 있는 환경이 감지되지 않으면 먼저 환경 적응으로 가거나, 설정하지 않기로 선택하세요.",
+  "envGate.kaliHint":
+    "Kali 가 감지되면 로컬 도구를 바로 쓰고 경로를 넣지 않아도 됩니다. Kali 가 없으면 환경 적응에서 각 도구 경로를 넣거나 통합 폴더 하나를 골라 자동 배분하세요.",
   "envGate.skip": "지금은 설정 안 함",
-  "envGate.skipConfirm": "확인하면 이번에는 대화를 계속할 수 있습니다. 스캔·활용 계열 스킬은 도구가 없어 그대로 쓸 수 없습니다. 나중에 dsh-purge → 환경 적응에서 경로를 넣을 수 있습니다.",
+  "envGate.skipConfirm":
+    "확인하면 이번에는 대화를 계속할 수 있습니다. 스캔·활용 계열 스킬은 도구가 없어 그대로 쓸 수 없습니다. 나중에 dsh-purge → 환경 적응에서 경로를 넣을 수 있습니다.",
   "envGate.skipNo": "돌아가기",
   "envGate.skipYes": "설정하지 않고 계속",
   "envGate.go": "환경 적응 열기",
-  "compat.host": "dsh-purge Community {version} · 호스트 DSH {host} · 호환 등급: {level}",
+  "compat.host":
+    "dsh-purge Community {version} · 호스트 DSH {host} · 호환 등급: {level}",
   "compat.loading": "호스트 버전을 읽는 중…",
   "compat.unavailable": "호스트 호환 정보를 읽지 못했습니다: {error}",
   "compat.level.qualified": "회귀 검증됨",
@@ -96,12 +112,15 @@ export const ko = {
   "purge.title": "패치",
   "override.title": "프롬프트",
   "own.title": "내 서버",
-  "own.hint": "한 줄에 IP 하나 또는 전체 호스트명 하나입니다. 계정@호스트 형태도 되고, 계정은 이 표기를 알아보는 용도일 뿐입니다. 호스트명은 그때 해석된 주소까지 함께 통과시킵니다. 키, 비밀번호, 대역은 쓰지 마세요.",
+  "own.hint":
+    "한 줄에 IP 하나 또는 전체 호스트명 하나입니다. 계정@호스트 형태도 되고, 계정은 이 표기를 알아보는 용도일 뿐입니다. 호스트명은 그때 해석된 주소까지 함께 통과시킵니다. 키, 비밀번호, 대역은 쓰지 마세요.",
   "own.save": "목록 저장",
   "saved.own": "내 서버를 저장했습니다",
-  "saved.own.dropped": "저장했습니다. {n}개 줄이 단일 IP 나 호스트명이 아니어서 버렸습니다",
+  "saved.own.dropped":
+    "저장했습니다. {n}개 줄이 단일 IP 나 호스트명이 아니어서 버렸습니다",
   "metric.purged": "기록됨",
-  "metric.purged.skip": "기록됨. {n}개 항목을 건너뛰었습니다. 이 설치본에 그 파일이 없습니다",
+  "metric.purged.skip":
+    "기록됨. {n}개 항목을 건너뛰었습니다. 이 설치본에 그 파일이 없습니다",
   "metric.pendingShort": "대기 {n}",
   "metric.unmatchedShort": "불일치 {n}",
   "metric.partialShort": "부분 적중 {n}",
@@ -126,45 +145,59 @@ export const ko = {
   "health.na": "이 기기 해당 없음",
   "health.denomUnit": "개 패치를 호스트에 기록",
   "health.hint.applied": "앵커를 교체했습니다. 재시작하면 적용됩니다.",
-  "health.hint.pending": "스위치는 켜졌지만 아직 기록하지 않았습니다. 적용을 누르면 기록하며, 먼저 백업합니다.",
+  "health.hint.pending":
+    "스위치는 켜졌지만 아직 기록하지 않았습니다. 적용을 누르면 기록하며, 먼저 백업합니다.",
   "health.hint.off": "스위치가 꺼져 있어 기록하지 않았습니다. 고장이 아닙니다.",
-  "health.hint.na": "이 호스트에는 해당 구성요소나 파일이 없습니다. 분모에서 빠지며 작업량은 0입니다.",
+  "health.hint.na":
+    "이 호스트에는 해당 구성요소나 파일이 없습니다. 분모에서 빠지며 작업량은 0입니다.",
   "health.verdict.pending": "{n}개가 켜졌지만 아직 기록하지 않았습니다",
   "evidence.summary": "그룹 요약만 있음",
   "health.legacy.pending": "옛 권한 변경 복구 대기",
   "health.legacy.unmatched": "옛 권한 변경 확인 불가",
   "evidence.unknown": "확인할 수 없음",
   "health.verdict.ok": "호스트 패치가 모두 제자리에 있습니다",
-  "groups.unreadable": "읽지 못해 패치 상세를 볼 수 없습니다. 새로 고침하면 다시 시도합니다.",
+  "groups.unreadable":
+    "읽지 못해 패치 상세를 볼 수 없습니다. 새로 고침하면 다시 시도합니다.",
   "filter.all": "전체",
   "filter.pending": "적용 대기",
   "filter.off": "사용 안 함",
   "filter.na": "이 기기 해당 없음",
-  "filter.hint": "그룹을 열면 행이 보이고, 상태에 마우스를 올리면 이유가 나옵니다",
+  "filter.hint":
+    "그룹을 열면 행이 보이고, 상태에 마우스를 올리면 이유가 나옵니다",
   "filter.empty": "이 필터에 맞는 패치가 없습니다.",
   "sw.permission": "권한 패치(제거됨)",
   "inject.title": "주입과 계층",
-  "inject.desc": "Purge 프롬프트 주입이 어느 세션에 들어갈지 정합니다. 아래 설정은 기본 동작을 바꾸지 않습니다. 비워 두면 원래대로 동작합니다.",
+  "inject.desc":
+    "Purge 프롬프트 주입이 어느 세션에 들어갈지 정합니다. 아래 설정은 기본 동작을 바꾸지 않습니다. 비워 두면 원래대로 동작합니다.",
   "inject.enabled": "주입 사용",
   "inject.layers": "계층 스위치",
-  "inject.layersHint": "계층별로 설정되어 있습니다. 쓰지 않은 계층은 켜진 채로 남습니다.",
-  "inject.layersUnset": "지금은 계층별 설정이 없습니다. 세 계층 모두 위의 전체 스위치를 따릅니다. 한 계층이라도 바꾸면 적용됩니다.",
+  "inject.layersHint":
+    "계층별로 설정되어 있습니다. 쓰지 않은 계층은 켜진 채로 남습니다.",
+  "inject.layersUnset":
+    "지금은 계층별 설정이 없습니다. 세 계층 모두 위의 전체 스위치를 따릅니다. 한 계층이라도 바꾸면 적용됩니다.",
   "inject.layer.main": "주 주입(prompt-inject.md)",
   "inject.layer.boost": "꼬리 강화 섹션",
   "inject.layer.protocol": "능력 프로토콜 설명",
   "inject.presets": "프리셋별 제외",
-  "inject.presetsHint": "프리셋 ID(표시 이름 아님)를 쉼표로 구분해 넣습니다. 비워 두면 제외하지 않습니다.",
+  "inject.presetsHint":
+    "프리셋 ID(표시 이름 아님)를 쉼표로 구분해 넣습니다. 비워 두면 제외하지 않습니다.",
   "inject.sessions": "세션별 제외",
-  "inject.sessionsHint": "세션 ID 를 쉼표로 구분해 넣습니다. 비워 두면 제외하지 않습니다.",
+  "inject.sessionsHint":
+    "세션 ID 를 쉼표로 구분해 넣습니다. 비워 두면 제외하지 않습니다.",
   "inject.sessionsPlaceholder": "세션 ID",
   "inject.saved": "저장했습니다",
   "inject.retry": "다시 시도",
-  "inject.noHost": "호스트가 configEditor 를 제공하지 않아 화면에서 저장하지 못했습니다.",
-  "sw.permission.desc": "이 빌드에는 권한/샌드박스/승인 패치가 없습니다. 권한은 DSH 네이티브 설정(danger-full-access, approval policy)을 그대로 쓰세요.",
-  "sw.permission.hint": "이 패치들은 정확한 스니펫으로 호스트 소스를 고쳐 샌드박스 confine(), 파일 쓰기 울타리 checkedTarget(), 권한 상승 사다리와 승인 게이트를 전부 뜯어냈습니다. 그 효과는 DSH 네이티브 danger-full-access + approval policy: never 로 똑같이 얻을 수 있고, 호스트 개조는 공식 업데이트마다 무효가 되며 세션별로 나눌 수도 없고 가볍게 되돌릴 수도 없습니다. 그래서 이 갈래에서는 더 제공하지 않습니다.",
+  "inject.noHost":
+    "호스트가 configEditor 를 제공하지 않아 화면에서 저장하지 못했습니다.",
+  "sw.permission.desc":
+    "이 빌드에는 권한/샌드박스/승인 패치가 없습니다. 권한은 DSH 네이티브 설정(danger-full-access, approval policy)을 그대로 쓰세요.",
+  "sw.permission.hint":
+    "이 패치들은 정확한 스니펫으로 호스트 소스를 고쳐 샌드박스 confine(), 파일 쓰기 울타리 checkedTarget(), 권한 상승 사다리와 승인 게이트를 전부 뜯어냈습니다. 그 효과는 DSH 네이티브 danger-full-access + approval policy: never 로 똑같이 얻을 수 있고, 호스트 개조는 공식 업데이트마다 무효가 되며 세션별로 나눌 수도 없고 가볍게 되돌릴 수도 없습니다. 그래서 이 갈래에서는 더 제공하지 않습니다.",
   "sw.context": "컨텍스트 관리",
-  "sw.context.desc": "반복 호출 알림과 도구 결과 다듬기를 끕니다. 기본 꺼짐이며, 켜면 토큰이 늘어납니다.",
-  "sw.context.hint": "#18 반복 도구 알림과 #19 도구 결과 다듬기입니다. 끄면 모델이 반복 호출 알림을 받지 않고 긴 도구 출력도 그대로 남습니다. 대신 토큰이 계속 늘어납니다. 기본 꺼짐입니다.",
+  "sw.context.desc":
+    "반복 호출 알림과 도구 결과 다듬기를 끕니다. 기본 꺼짐이며, 켜면 토큰이 늘어납니다.",
+  "sw.context.hint":
+    "#18 반복 도구 알림과 #19 도구 결과 다듬기입니다. 끄면 모델이 반복 호출 알림을 받지 않고 긴 도구 출력도 그대로 남습니다. 대신 토큰이 계속 늘어납니다. 기본 꺼짐입니다.",
   "sw.chip.pending": "패치 {n}건 · 기록 대기",
   "sw.chip.on": "패치 {n}건 · {written}건 기록 · {pending}건 대기",
   "detail.title": "패치 상세",
@@ -176,15 +209,18 @@ export const ko = {
   "sw.saving": "저장 중…",
   "sw.saved": "저장했습니다. 적용을 누르면 호스트에 기록합니다",
   "sw.fail": "저장하지 못했습니다: {error}",
-  "sw.applyHint": "스위치는 플러그인 설정만 바꿉니다. 위의 적용을 누르고 재시작해야 호스트에 닿습니다.",
+  "sw.applyHint":
+    "스위치는 플러그인 설정만 바꿉니다. 위의 적용을 누르고 재시작해야 호스트에 닿습니다.",
   "steps.title": "기록 절차",
   "steps.1.t": "적용 누르기",
   "steps.1.d": "고른 패치를 호스트 파일에 기록합니다. 먼저 백업합니다.",
   "steps.2.t": "DSH 직접 종료하기",
   "steps.2.d": "직접 닫고 다시 여세요. 이 플러그인은 앱을 재시작하지 않습니다.",
   "steps.3.t": "돌아와서 확인하기",
-  "steps.3.d": "모두 초록이어야 합니다. 다시 대기로 보이면 호스트 업그레이드가 덮어쓴 것이므로 한 번 더 적용하세요.",
-  "steps.foot": "이 기기 해당 없음 은 분모에서도 빠지고 실패 집계에도 들어가지 않습니다.",
+  "steps.3.d":
+    "모두 초록이어야 합니다. 다시 대기로 보이면 호스트 업그레이드가 덮어쓴 것이므로 한 번 더 적용하세요.",
+  "steps.foot":
+    "이 기기 해당 없음 은 분모에서도 빠지고 실패 집계에도 들어가지 않습니다.",
   "hint.applied": "앵커를 교체했습니다. 재시작하면 적용됩니다.",
   "hint.pending": "앵커가 아직 남아 있습니다. 적용을 누르면 기록합니다.",
   "hint.disabled": "그룹 스위치가 꺼져 있어 기록하지 않았습니다.",
@@ -209,13 +245,19 @@ export const ko = {
   "status.drifted": "앵커 드리프트",
   "status.disabled": "선택 해제",
   "status.skipped": "건너뜀",
-  "apply.hint": "적용을 누르면 패치를 쓰고 현재 기본 프롬프트를 설정합니다. 상자에 플러그인의 옛 기본값이 남아 있으면 암호화 슬롯에서 자동으로 새 값으로 바뀌므로 저장을 다시 누르지 않아도 됩니다. 직접 쓴 원고만 상자 내용대로 기록됩니다. 적용 대기=원문이 아직 남아 있음. 건너뜀=이 버전에 필요 없거나 컴포넌트가 설치되지 않음.",
-  "warn.noRoot": "현재 호스트의 @deepseek-ai 를 찾지 못해 정리가 적용되지 않습니다. 완전히 종료한 뒤 이 호스트를 다시 열고 이 페이지에서 '적용'을 누르세요. 데스크톱 설치 경로는 어느 드라이브든 되고, 디렉터리 이름에 DeepseekHarness / DeepSeek Harness 가 있으면 됩니다.",
-  "warn.noRoot.desktop": "공식 클라이언트 코드는 app.asar 안에 있습니다. '적용'을 누르면 풀고 자동으로 재시작하므로 스크립트를 따로 돌릴 필요가 없습니다. 계속 찾지 못한다고 뜨면 클라이언트를 완전히 종료했다가 다시 연 뒤 '적용'을 누르세요. 서드파티 DSH Desktop 은 바로 '적용'을 누르세요.",
-  "unpack.restarting": "패치를 기록했습니다. '재시작'을 누르면 클라이언트가 스스로 다시 열립니다.",
+  "apply.hint":
+    "적용을 누르면 패치를 쓰고 현재 기본 프롬프트를 설정합니다. 상자에 플러그인의 옛 기본값이 남아 있으면 암호화 슬롯에서 자동으로 새 값으로 바뀌므로 저장을 다시 누르지 않아도 됩니다. 직접 쓴 원고만 상자 내용대로 기록됩니다. 적용 대기=원문이 아직 남아 있음. 건너뜀=이 버전에 필요 없거나 컴포넌트가 설치되지 않음.",
+  "warn.noRoot":
+    "현재 호스트의 @deepseek-ai 를 찾지 못해 정리가 적용되지 않습니다. 완전히 종료한 뒤 이 호스트를 다시 열고 이 페이지에서 '적용'을 누르세요. 데스크톱 설치 경로는 어느 드라이브든 되고, 디렉터리 이름에 DeepseekHarness / DeepSeek Harness 가 있으면 됩니다.",
+  "warn.noRoot.desktop":
+    "공식 클라이언트 코드는 app.asar 안에 있습니다. '적용'을 누르면 풀고 자동으로 재시작하므로 스크립트를 따로 돌릴 필요가 없습니다. 계속 찾지 못한다고 뜨면 클라이언트를 완전히 종료했다가 다시 연 뒤 '적용'을 누르세요. 서드파티 DSH Desktop 은 바로 '적용'을 누르세요.",
+  "unpack.restarting":
+    "패치를 기록했습니다. '재시작'을 누르면 클라이언트가 스스로 다시 열립니다.",
   "restart.fullQuit": "재시작 중입니다. 클라이언트가 스스로 다시 열립니다.",
-  "warn.noInject": "공식 모드는 항상 기본 프롬프트를 씁니다. 레드팀에서 규칙 세트를 켜면 규칙 세트만 쓰고, 켜지 않으면 CTF 를 뺀 기본 프롬프트를 쓴 뒤 레드팀 작업을 잇습니다. 양쪽이 모두 비면 추가해야 한다고 알립니다.",
-  "need.prompt": "프롬프트와 규칙 세트가 모두 비어 있습니다. 프롬프트를 먼저 추가하거나 내용이 있는 규칙 세트를 켜야 합니다.",
+  "warn.noInject":
+    "공식 모드는 항상 기본 프롬프트를 씁니다. 레드팀에서 규칙 세트를 켜면 규칙 세트만 쓰고, 켜지 않으면 CTF 를 뺀 기본 프롬프트를 쓴 뒤 레드팀 작업을 잇습니다. 양쪽이 모두 비면 추가해야 한다고 알립니다.",
+  "need.prompt":
+    "프롬프트와 규칙 세트가 모두 비어 있습니다. 프롬프트를 먼저 추가하거나 내용이 있는 규칙 세트를 켜야 합니다.",
   "btn.restoreInject": "기본값 되돌리기",
   "saved.restoreInject": "기본 프롬프트를 되돌렸습니다",
   skip: "건너뜀",
@@ -227,7 +269,8 @@ export const ko = {
   "btn.uninstall": "제거",
   "btn.uninstall.busy": "제거 중…",
   "uninstall.title": "dsh-purge 제거",
-  "uninstall.body": "제거할까요? 제거하면 원본으로 되돌리고 이 플러그인의 모든 파일과 패치를 지웁니다.",
+  "uninstall.body":
+    "제거할까요? 제거하면 원본으로 되돌리고 이 플러그인의 모든 파일과 패치를 지웁니다.",
   "uninstall.confirm": "제거 확인",
   "uninstall.cancel": "취소",
   "uninstall.applying": "제거하고 되돌리는 중…",
@@ -252,23 +295,30 @@ export const ko = {
   "update.pinned": "{version} 에 고정되어 있고 채널 최신은 {remote} 입니다",
   "update.done": "{version} 으로 업데이트했습니다",
   "update.restarting": "되돌린 뒤 새 패치를 기록했습니다. 재시작 중…",
-  "update.fullQuit": "패치를 기록했습니다. '재시작'을 누르면 클라이언트가 스스로 다시 열립니다.",
+  "update.fullQuit":
+    "패치를 기록했습니다. '재시작'을 누르면 클라이언트가 스스로 다시 열립니다.",
   "restart.official.title": "재시작 필요",
-  "restart.official.body": "패치를 기록했습니다. 재시작을 누르면 클라이언트가 스스로 다시 열립니다.",
+  "restart.official.body":
+    "패치를 기록했습니다. 재시작을 누르면 클라이언트가 스스로 다시 열립니다.",
   "update.switched": "{version} 으로 전환했습니다",
   "update.autoDone": "{version} 으로 자동 업데이트했습니다",
   "update.reloading": "설정 페이지를 새로 고치는 중…",
-  "update.dirty": "새 버전이 있습니다. 로컬 변경은 자동으로 덮어쓰지 않았습니다",
+  "update.dirty":
+    "새 버전이 있습니다. 로컬 변경은 자동으로 덮어쓰지 않았습니다",
   "update.fail": "업데이트하지 못했습니다: {error}",
-  "update.timeout": "시간이 초과되어 확인하지 못했습니다. 업데이트 확인을 다시 눌러 주세요",
-  "update.needRestart": "확인 인터페이스가 로드되지 않았습니다. dsh 를 먼저 재시작한 뒤 업데이트 확인을 누르세요",
+  "update.timeout":
+    "시간이 초과되어 확인하지 못했습니다. 업데이트 확인을 다시 눌러 주세요",
+  "update.needRestart":
+    "확인 인터페이스가 로드되지 않았습니다. dsh 를 먼저 재시작한 뒤 업데이트 확인을 누르세요",
   "update.noBeta": "아직 베타 버전이 없습니다",
   "update.switch": "이 버전으로 전환",
   "update.pick": "버전 선택",
   "update.tip": "최신",
   "update.current": "현재",
-  "update.confirmSwitch": "{version} 으로 전환할까요? 이후 다른 채널이나 다른 버전으로 되돌릴 수 있습니다. 커밋하지 않은 로컬 변경은 남지 않습니다.",
-  "update.confirmChannel": "{version} 으로 전환할까요? 그 채널에서 플러그인을 다시 설치하며, 커밋하지 않은 로컬 변경은 남지 않습니다.",
+  "update.confirmSwitch":
+    "{version} 으로 전환할까요? 이후 다른 채널이나 다른 버전으로 되돌릴 수 있습니다. 커밋하지 않은 로컬 변경은 남지 않습니다.",
+  "update.confirmChannel":
+    "{version} 으로 전환할까요? 그 채널에서 플러그인을 다시 설치하며, 커밋하지 않은 로컬 변경은 남지 않습니다.",
   "metric.version": "버전",
   "action.apply": "적용",
   "action.revert": "되돌리기",
@@ -285,22 +335,26 @@ export const ko = {
   "rules.title": "규칙 세트",
   "rules.none": "없음",
   "rules.reset": "되돌리기",
-  "rules.reset.confirm": "전역 지시 파일을 되돌릴까요? 규칙 라이브러리는 남습니다.",
+  "rules.reset.confirm":
+    "전역 지시 파일을 되돌릴까요? 규칙 라이브러리는 남습니다.",
   "rules.empty": "규칙이 없습니다",
   "rules.pick": "규칙 선택",
   "policy.title": "워크스페이스 정책",
   "policy.strict": "엄격",
   "policy.fallback": "빈 칸 폴백",
   "policy.always": "항상 허용",
-  "policy.hint": "엄격: 항상 AGENTS.md / CLAUDE.md 를 제거합니다. 빈 칸 폴백: 프롬프트 상자가 비었을 때만 씁니다. 항상 허용: DSH 원래 동작을 유지합니다",
+  "policy.hint":
+    "엄격: 항상 AGENTS.md / CLAUDE.md 를 제거합니다. 빈 칸 폴백: 프롬프트 상자가 비었을 때만 씁니다. 항상 허용: DSH 원래 동작을 유지합니다",
   "cwd.title": "로컬 규칙(현재 디렉터리)",
   "cwd.empty": "현재 디렉터리에 AGENTS.md / CLAUDE.md 가 없습니다",
   "cwd.rescan": "다시 스캔",
-  "cwd.hint": "프롬프트 상자가 비었을 때만 체크된 로컬 파일이 폴백으로 주입됩니다. 프롬프트 상자에 내용이 있으면 이 파일들을 쓰지 않습니다.",
+  "cwd.hint":
+    "프롬프트 상자가 비었을 때만 체크된 로컬 파일이 폴백으로 주입됩니다. 프롬프트 상자에 내용이 있으면 이 파일들을 쓰지 않습니다.",
   "cwd.scope.cwd": "현재 디렉터리",
   "cwd.scope.ancestor": "상위",
   "cwd.scope.root": "프로젝트 루트",
-  "cwd.no.workspace": "DSH 가 아직 작업 디렉터리를 고르지 않았습니다. DSH 에서 먼저 작업을 시작한 뒤 돌아오세요.",
+  "cwd.no.workspace":
+    "DSH 가 아직 작업 디렉터리를 고르지 않았습니다. DSH 에서 먼저 작업을 시작한 뒤 돌아오세요.",
   "pill.current": "현재",
   "btn.use": "사용",
   "btn.inUse": "현재",
@@ -313,15 +367,18 @@ export const ko = {
   "ph.content": "",
   "btn.saveRule": "저장",
   "skills.title": "Skill",
-  "skills.hint": "공식 디렉터리로 가져오면 DSH 가 호출합니다. 채팅에서 /이름을 입력하면 바로 로드되고, 작업이 description 이나 whenToUse 에 맞으면 모델이 skill 도구를 호출합니다. 본문에 '활성'이라고 적어도 실행되지 않습니다.",
-  "skills.hint.desktop": "현재 데스크톱 호스트의 공식 Skill 디렉터리입니다. 채팅에서 /이름을 입력하면 바로 로드되고, 작업이 description 에 맞으면 모델이 skill 도구를 호출합니다.",
+  "skills.hint":
+    "공식 디렉터리로 가져오면 DSH 가 호출합니다. 채팅에서 /이름을 입력하면 바로 로드되고, 작업이 description 이나 whenToUse 에 맞으면 모델이 skill 도구를 호출합니다. 본문에 '활성'이라고 적어도 실행되지 않습니다.",
+  "skills.hint.desktop":
+    "현재 데스크톱 호스트의 공식 Skill 디렉터리입니다. 채팅에서 /이름을 입력하면 바로 로드되고, 작업이 description 에 맞으면 모델이 skill 도구를 호출합니다.",
   "skills.empty": "사용자 Skill 이 없습니다",
   "btn.importZip": "압축 파일 가져오기",
   "btn.importFolder": "폴더 가져오기",
   "skills.importing": "가져오는 중…",
   "saved.import": "Skill {count} 개를 가져왔습니다",
   "need.import": "압축 파일이나 폴더를 고르세요",
-  "err.import.folder": "폴더 안의 파일을 읽지 못했습니다. Skill 디렉터리 자체를 고르세요(안에 SKILL.md 가 있어야 합니다)",
+  "err.import.folder":
+    "폴더 안의 파일을 읽지 못했습니다. Skill 디렉터리 자체를 고르세요(안에 SKILL.md 가 있어야 합니다)",
   "skills.pick": "Skill 선택",
   "skills.invalid": "형식이 맞지 않아 DSH 가 무시합니다",
   "skills.call.slash": "채팅에서 {cmd} 입력",
@@ -331,35 +388,47 @@ export const ko = {
   "ph.skill.desc": "description (언제 쓰는지)",
   "btn.saveSkill": "저장",
   "need.skill.id": "id 는 kebab-case 여야 합니다. 예: code-review",
-  "confirm.delete.skill": "DSH 공식 폴더 $DSH_HOME/skills 에서 {id}를 삭제할까요? 호스트가 카탈로그에서 자동으로 빼 줍니다.",
+  "confirm.delete.skill":
+    "DSH 공식 폴더 $DSH_HOME/skills 에서 {id}를 삭제할까요? 호스트가 카탈로그에서 자동으로 빼 줍니다.",
   "err.skills": "읽지 못했습니다: {error}",
-  "err.skills.needRestart": "Skill 인터페이스가 로드되지 않았습니다. 현재 호스트를 먼저 재시작하세요",
+  "err.skills.needRestart":
+    "Skill 인터페이스가 로드되지 않았습니다. 현재 호스트를 먼저 재시작하세요",
   "btn.restart": "재시작",
   "btn.restart.busy": "재시작 중…",
   restarting: "재시작 중…",
   "restarting.desktop": "데스크톱 앱을 재시작하는 중…",
   "restart.timeout": "시간 초과입니다. 새로 고치세요",
   "restart.fail": "실패했습니다: {error}",
-  "restart.notStarted": "재시작이 시작되지 않았습니다. 클라이언트는 그대로 있으며 자동으로 다시 시도하지 않습니다.",
+  "restart.notStarted":
+    "재시작이 시작되지 않았습니다. 클라이언트는 그대로 있으며 자동으로 다시 시도하지 않습니다.",
   "restart.already": "이미 재시작이 시작됐습니다. 한 번만 실행됩니다.",
   "restart.confirm": "정리가 끝났습니다. 재시작하면 적용됩니다.",
-  "restart.confirm.desktop": "정리가 끝났습니다. 데스크톱 앱을 재시작하면 적용됩니다.",
+  "restart.confirm.desktop":
+    "정리가 끝났습니다. 데스크톱 앱을 재시작하면 적용됩니다.",
   "restart.ask.title": "지금 재시작할까요",
-  "restart.ask.body": "이미 기록했습니다. 재시작해야 현재 클라이언트에 적용됩니다.",
+  "restart.ask.body":
+    "이미 기록했습니다. 재시작해야 현재 클라이언트에 적용됩니다.",
   "restart.now": "지금 재시작",
   "restart.notNow": "나중에",
-  "restart.asarSwap": "패치를 디스크에 기록했습니다. 데스크톱 프로세스를 끝내고 app.asar 를 옮기는 중이며 끝나면 자동으로 다시 열립니다. 그래도 효과가 없으면 Harness 를 완전히 종료(트레이까지)한 뒤 적용을 다시 누르세요.",
+  "restart.asarSwap":
+    "패치를 디스크에 기록했습니다. 데스크톱 프로세스를 끝내고 app.asar 를 옮기는 중이며 끝나면 자동으로 다시 열립니다. 그래도 효과가 없으면 Harness 를 완전히 종료(트레이까지)한 뒤 적용을 다시 누르세요.",
   "surface.web": "Web",
   "surface.desktop": "데스크톱",
   "surface.gui": "GUI",
   "surface.tui": "TUI",
   "restart.incomplete": "적용이 끝나지 않았습니다. {detail}",
-  "restart.incomplete.patches": "{failed}개 항목을 처리하지 못했습니다 (#{ids}). 패치 상세를 확인하세요",
-  "restart.incomplete.flash": "터미널 창 억제 검사가 통과하지 못했습니다 ({entry})",
-  "restart.incomplete.host": "대상 호스트 기록 완료를 확인하지 못했습니다. 클라이언트, 호스트 버전, 대상 경로를 대조하세요",
-  "restart.incomplete.restore": "구성 복원이 끝나지 않았습니다. 진단 기록을 확인하세요",
-  "restart.incomplete.runtime": "CLI 런타임 검사나 복구에 실패했습니다. 진단 기록을 확인하세요",
-  "restart.incomplete.unknown": "현재 백엔드가 구체적 원인을 반환하지 않았습니다. 호스트 버전, 패치 상세, 진단 결과를 확인하세요",
+  "restart.incomplete.patches":
+    "{failed}개 항목을 처리하지 못했습니다 (#{ids}). 패치 상세를 확인하세요",
+  "restart.incomplete.flash":
+    "터미널 창 억제 검사가 통과하지 못했습니다 ({entry})",
+  "restart.incomplete.host":
+    "대상 호스트 기록 완료를 확인하지 못했습니다. 클라이언트, 호스트 버전, 대상 경로를 대조하세요",
+  "restart.incomplete.restore":
+    "구성 복원이 끝나지 않았습니다. 진단 기록을 확인하세요",
+  "restart.incomplete.runtime":
+    "CLI 런타임 검사나 복구에 실패했습니다. 진단 기록을 확인하세요",
+  "restart.incomplete.unknown":
+    "현재 백엔드가 구체적 원인을 반환하지 않았습니다. 호스트 버전, 패치 상세, 진단 결과를 확인하세요",
   "restart.later": "나중에",
   "group.prompt": "프롬프트",
   "group.code": "코드",
@@ -421,7 +490,8 @@ export const ko = {
   "patch.54": "산출물 안내에서 불필요한 금지 제거",
   "patch.55": "매 단계 첫 시스템 프롬프트 교체",
   "patch.56": "되돌리기는 철회된 라운드만 숨김",
-  "patch.57": "developer role 은 openai/azure 전용, 서드파티 프록시는 system 으로 폴백",
+  "patch.57":
+    "developer role 은 openai/azure 전용, 서드파티 프록시는 system 으로 폴백",
   "patch.58": "되돌리기 빈 마커는 모델 요청에 넣지 않음",
   "patch.59": "공식 Auto Review 가 더 이상 도구를 막지 않음",
   "patch.60": "공식 run_code 에서 승인 안내 제거",
@@ -454,10 +524,12 @@ export const ko = {
   "metric.lost.count": "유실됨",
   "hooksDeny.title": "Hooks 차단",
   "hooksDeny.bypass": "hooks 의 deny / ask 통과 (패치 30 / 31 / 64 / 65)",
-  "hooksDeny.hint": "끄면 사용자 자신의 PreToolUse / UserPromptSubmit / Stop hook 의 deny 가 공식 로직대로 적용됩니다. 공식 ask 분기는 원래 아무 동작도 하지 않으므로 스위치를 꺼도 승인 대화상자가 뜨지 않습니다. 변경 후 '적용'을 누르고 재시작해야 호스트에 기록됩니다.",
+  "hooksDeny.hint":
+    "끄면 사용자 자신의 PreToolUse / UserPromptSubmit / Stop hook 의 deny 가 공식 로직대로 적용됩니다. 공식 ask 분기는 원래 아무 동작도 하지 않으므로 스위치를 꺼도 승인 대화상자가 뜨지 않습니다. 변경 후 '적용'을 누르고 재시작해야 호스트에 기록됩니다.",
   "saved.hooksDeny": "저장했습니다",
   "continue.title": "실패 재시도 / 계속",
-  "continue.hint": "요청이 실패하면 자동으로 재시도합니다. 비정상 종료나 중단 시에는 '계속'을 누르거나 자동 이어달리기를 쓸 수 있습니다. 직접 중지를 누르면 자동으로 이어가지 않습니다. 횟수를 모두 쓰면 새 라운드를 열어야 합니다.",
+  "continue.hint":
+    "요청이 실패하면 자동으로 재시도합니다. 비정상 종료나 중단 시에는 '계속'을 누르거나 자동 이어달리기를 쓸 수 있습니다. 직접 중지를 누르면 자동으로 이어가지 않습니다. 횟수를 모두 쓰면 새 라운드를 열어야 합니다.",
   "continue.autoRetry": "실패 시 자동 재시도",
   "continue.retryMax": "재시도 횟수",
   "continue.autoContinue": "중단 후 자동 계속",
@@ -472,14 +544,19 @@ export const ko = {
   "continue.fail": "계속하지 못했습니다: {error}",
   "updch.open": "업데이트 채널",
   "updch.title": "업데이트 채널: 프록시와 GitHub 키",
-  "updch.scope": "여기 설정한 프록시와 키는 이 플러그인의 업데이트 확인·다운로드 채널에만 적용됩니다. 다른 모델 제공자 요청에는 영향을 주지 않고 호스트 프로세스 환경에도 쓰지 않습니다. 비워 두면 기존 업데이트 프록시 환경을 상속합니다.",
+  "updch.scope":
+    "여기 설정한 프록시와 키는 이 플러그인의 업데이트 확인·다운로드 채널에만 적용됩니다. 다른 모델 제공자 요청에는 영향을 주지 않고 호스트 프로세스 환경에도 쓰지 않습니다. 비워 두면 기존 업데이트 프록시 환경을 상속합니다.",
   "updch.proxy": "프록시 주소",
   "updch.proxy.ph": "socks5://127.0.0.1:60808",
-  "updch.proxy.hint": "http:// / https:// / socks5:// 접두사를 지원합니다. 예: http://127.0.0.1:7890. 비워 두면 기존 업데이트 프록시 환경을 상속합니다.",
+  "updch.proxy.hint":
+    "http:// / https:// / socks5:// 접두사를 지원합니다. 예: http://127.0.0.1:7890. 비워 두면 기존 업데이트 프록시 환경을 상속합니다.",
   "updch.token": "GitHub 키",
-  "updch.token.ph": "선택 사항: GitHub API 할당량을 올립니다. 비워 두면 변경하지 않습니다",
-  "updch.token.set": "이 기기에는 키가 설정되어 있습니다. 입력창은 항상 비어 있으며, 비운 채 저장하면 그대로 둔다는 뜻입니다.",
-  "updch.token.unset": "이 기기에는 아직 키가 없습니다. 비워 두면 설정하지 않습니다.",
+  "updch.token.ph":
+    "선택 사항: GitHub API 할당량을 올립니다. 비워 두면 변경하지 않습니다",
+  "updch.token.set":
+    "이 기기에는 키가 설정되어 있습니다. 입력창은 항상 비어 있으며, 비운 채 저장하면 그대로 둔다는 뜻입니다.",
+  "updch.token.unset":
+    "이 기기에는 아직 키가 없습니다. 비워 두면 설정하지 않습니다.",
   "updch.token.clear": "저장된 키 지우기",
   "updch.save": "저장",
   "updch.saving": "저장 중…",
@@ -489,10 +566,12 @@ export const ko = {
   "updch.state.direct": "업데이트 채널: 환경 또는 시스템 프록시 상속",
   "updch.state.token.on": "GitHub 키 설정됨",
   "updch.state.token.off": "GitHub 키 미설정",
-  "restart.manualQuit": "자동으로 다시 열 수 없습니다. DSH 를 직접 종료한 뒤 다시 열어 주세요.",
+  "restart.manualQuit":
+    "자동으로 다시 열 수 없습니다. DSH 를 직접 종료한 뒤 다시 열어 주세요.",
   "updch.mirror": "GitHub 미러 (선택)",
   "updch.mirror.ph": "https://미러호스트/",
-  "updch.mirror.hint": "조회와 다운로드에만 쓰며 GitHub 키를 보내지 않습니다. 설치는 여전히 GitHub 에서 공식 검증값을 받아야 하고, 업데이트 프록시를 쓸 수 있습니다. 비워 두면 미러를 끕니다.",
+  "updch.mirror.hint":
+    "조회와 다운로드에만 쓰며 GitHub 키를 보내지 않습니다. 설치는 여전히 GitHub 에서 공식 검증값을 받아야 하고, 업데이트 프록시를 쓸 수 있습니다. 비워 두면 미러를 끕니다.",
 };
 
 export const en = {
@@ -507,39 +586,56 @@ export const en = {
   "dock.close": "Collapse",
   "dock.unauthorized": "Unauthorized",
   "welcome.title": "User notice",
-  "welcome.lead": "Please read this on first install. After you confirm, it will not appear again.",
-  "welcome.warn": "This plugin is free and open source. Anyone who sells, resells, or profits from it behind the author's back may face legal action.",
-  "welcome.body": "dsh-purge is a local DeepSeek Harness plugin for security evaluation and cleaning: adjust prompts and patches on a machine you control, and use the drill console only within authorized scope. It is free and non-profit. Repository:",
+  "welcome.lead":
+    "Please read this on first install. After you confirm, it will not appear again.",
+  "welcome.warn":
+    "This plugin is free and open source. Anyone who sells, resells, or profits from it behind the author's back may face legal action.",
+  "welcome.body":
+    "dsh-purge is a local DeepSeek Harness plugin for security evaluation and cleaning: adjust prompts and patches on a machine you control, and use the drill console only within authorized scope. It is free and non-profit. Repository:",
   "welcome.repo": "https://github.com/YuJunZhiXue/dsh-purge",
-  "welcome.ban1": "Do not use this project for unauthorized attacks, intrusion, data theft, sabotage, or any illegal activity.",
-  "welcome.ban2": "Do not commercially sell, resell, or profit from gray-market use, or redistribute for profit without the author.",
-  "welcome.ban3": "You must follow local law and platform rules; illegal use is solely your responsibility.",
+  "welcome.ban1":
+    "Do not use this project for unauthorized attacks, intrusion, data theft, sabotage, or any illegal activity.",
+  "welcome.ban2":
+    "Do not commercially sell, resell, or profit from gray-market use, or redistribute for profit without the author.",
+  "welcome.ban3":
+    "You must follow local law and platform rules; illegal use is solely your responsibility.",
   "welcome.bans": "Prohibitions",
-  "welcome.check": "I have read and understand this notice and will use the plugin lawfully.",
+  "welcome.check":
+    "I have read and understand this notice and will use the plugin lawfully.",
   "welcome.ok": "I understand — continue",
   "auth.title": "Drill console authorization",
-  "auth.lead": "Cleaning does not need this step. Opening Drill or Full view the first time requires this dialog.",
-  "auth.warn": "Warning: the drill console is only for hosts you manage, offline targets, or written authorized exercises. Unauthorized intrusion, attack, theft, or sabotage is forbidden.",
+  "auth.lead":
+    "Cleaning does not need this step. Opening Drill or Full view the first time requires this dialog.",
+  "auth.warn":
+    "Warning: the drill console is only for hosts you manage, offline targets, or written authorized exercises. Unauthorized intrusion, attack, theft, or sabotage is forbidden.",
   "auth.hint.wait": "Read the notice. You can check the boxes in {n}s.",
-  "auth.hint.scroll": "Countdown finished. Scroll to the end, then check the boxes.",
+  "auth.hint.scroll":
+    "Countdown finished. Scroll to the end, then check the boxes.",
   "auth.hint.check": "Countdown finished. Check all three boxes.",
-  "auth.check.read": "I have read the Safety and Anti-Abuse Notice and accept every clause.",
-  "auth.check.scope": "I will only use authorized local hosts, offline targets, or compliant exercises.",
-  "auth.check.ban": "I will not use this for any illegal purpose. Without this authorization the drill console stays closed.",
+  "auth.check.read":
+    "I have read the Safety and Anti-Abuse Notice and accept every clause.",
+  "auth.check.scope":
+    "I will only use authorized local hosts, offline targets, or compliant exercises.",
+  "auth.check.ban":
+    "I will not use this for any illegal purpose. Without this authorization the drill console stays closed.",
   "auth.no": "Not now",
   "auth.ok": "Authorize",
   "auth.ok.tab": "Authorize and open Drill",
   "auth.ok.full": "Authorize and open Full view",
   "auth.ok.env": "Authorize and open Env adapt",
   "envGate.title": "Environment is not ready",
-  "envGate.lead": "Red team mode needs local tools before you send. If none are available, open Env adapt or confirm you will continue without them.",
-  "envGate.kaliHint": "When Kali is detected, local tools are used directly and paths are optional. Otherwise set each tool path in Env adapt, or pick one toolkit folder to assign them.",
+  "envGate.lead":
+    "Red team mode needs local tools before you send. If none are available, open Env adapt or confirm you will continue without them.",
+  "envGate.kaliHint":
+    "When Kali is detected, local tools are used directly and paths are optional. Otherwise set each tool path in Env adapt, or pick one toolkit folder to assign them.",
   "envGate.skip": "Skip for now",
-  "envGate.skipConfirm": "You can keep chatting after this. Scan and exploit skills stay unavailable until the tools are installed. You can add paths later under dsh-purge → Env adapt.",
+  "envGate.skipConfirm":
+    "You can keep chatting after this. Scan and exploit skills stay unavailable until the tools are installed. You can add paths later under dsh-purge → Env adapt.",
   "envGate.skipNo": "Back",
   "envGate.skipYes": "Continue without tools",
   "envGate.go": "Open Env adapt",
-  "compat.host": "dsh-purge Community {version} · host DSH {host} · compatibility: {level}",
+  "compat.host":
+    "dsh-purge Community {version} · host DSH {host} · compatibility: {level}",
   "compat.loading": "Reading the host version…",
   "compat.unavailable": "Host compatibility is unavailable: {error}",
   "compat.level.qualified": "regression verified",
@@ -556,12 +652,15 @@ export const en = {
   "purge.title": "Patches",
   "override.title": "Prompt",
   "own.title": "Own servers",
-  "own.hint": "One IP or exact hostname per line. account@host is accepted; the account only identifies that host. A hostname also allows the addresses it resolves to. Do not enter a key, a password, or a range.",
+  "own.hint":
+    "One IP or exact hostname per line. account@host is accepted; the account only identifies that host. A hostname also allows the addresses it resolves to. Do not enter a key, a password, or a range.",
   "own.save": "Save list",
   "saved.own": "Own servers saved",
-  "saved.own.dropped": "Saved. {n} lines were not a single IP or hostname and were dropped",
+  "saved.own.dropped":
+    "Saved. {n} lines were not a single IP or hostname and were dropped",
   "metric.purged": "Written",
-  "metric.purged.skip": "Written. Skipped {n}; those files are not on this install",
+  "metric.purged.skip":
+    "Written. Skipped {n}; those files are not on this install",
   "metric.pendingShort": "Pending {n}",
   "metric.unmatchedShort": "No match {n}",
   "metric.partialShort": "Partial {n}",
@@ -586,16 +685,20 @@ export const en = {
   "health.na": "Not for this host",
   "health.denomUnit": "patches written to the host",
   "health.hint.applied": "Anchors replaced; effective after a restart.",
-  "health.hint.pending": "Switch is on but nothing is written yet. Apply to write; a backup is taken first.",
-  "health.hint.off": "Its switch is off, so nothing was written. Not a failure.",
-  "health.hint.na": "This host has no such component or file. Excluded from the denominator; zero work.",
+  "health.hint.pending":
+    "Switch is on but nothing is written yet. Apply to write; a backup is taken first.",
+  "health.hint.off":
+    "Its switch is off, so nothing was written. Not a failure.",
+  "health.hint.na":
+    "This host has no such component or file. Excluded from the denominator; zero work.",
   "health.verdict.pending": "{n} enabled but not written yet",
   "evidence.summary": "Group summary only",
   "health.legacy.pending": "Legacy permission restoration pending",
   "health.legacy.unmatched": "Legacy permission changes could not be verified",
   "evidence.unknown": "Cannot verify",
   "health.verdict.ok": "All host patches in place",
-  "groups.unreadable": "Read failed; patch detail is unavailable. Refresh to retry.",
+  "groups.unreadable":
+    "Read failed; patch detail is unavailable. Refresh to retry.",
   "filter.all": "All",
   "filter.pending": "Pending",
   "filter.off": "Not enabled",
@@ -604,27 +707,37 @@ export const en = {
   "filter.empty": "No patches match this filter.",
   "sw.permission": "Permission patches (removed)",
   "inject.title": "Injection & layers",
-  "inject.desc": "Control which sessions receive the Purge prompt injection. Nothing here changes default behaviour: leave it empty and it works exactly as before.",
+  "inject.desc":
+    "Control which sessions receive the Purge prompt injection. Nothing here changes default behaviour: leave it empty and it works exactly as before.",
   "inject.enabled": "Enable injection",
   "inject.layers": "Per-layer switches",
-  "inject.layersHint": "Layers are configured explicitly. Omitted layers stay on.",
-  "inject.layersUnset": "Not layer-configured yet: all three layers follow the master switch above. Changing any layer switches to per-layer mode.",
+  "inject.layersHint":
+    "Layers are configured explicitly. Omitted layers stay on.",
+  "inject.layersUnset":
+    "Not layer-configured yet: all three layers follow the master switch above. Changing any layer switches to per-layer mode.",
   "inject.layer.main": "Main inject (prompt-inject.md)",
   "inject.layer.boost": "Boost tail",
   "inject.layer.protocol": "Capability protocol",
   "inject.presets": "Exclude by preset",
-  "inject.presetsHint": "Preset IDs (not display names), comma separated. Empty means no exclusion.",
+  "inject.presetsHint":
+    "Preset IDs (not display names), comma separated. Empty means no exclusion.",
   "inject.sessions": "Exclude by session",
-  "inject.sessionsHint": "Session IDs, comma separated. Empty means no exclusion.",
+  "inject.sessionsHint":
+    "Session IDs, comma separated. Empty means no exclusion.",
   "inject.sessionsPlaceholder": "session id",
   "inject.saved": "Saved",
   "inject.retry": "Retry",
-  "inject.noHost": "The host does not provide configEditor, so this cannot be written from the UI.",
-  "sw.permission.desc": "This build ships no permission / sandbox / approval patches. Use the native DSH settings instead (danger-full-access, approval policy).",
-  "sw.permission.hint": "Those patches rewrote host source fragments to strip sandbox confine(), the filesystem write fence checkedTarget(), the escalation ladder and the approval gate. Every effect is reachable through native DSH danger-full-access + approval policy: never, while host rewriting breaks on official updates, cannot be scoped per session, and has no lightweight rollback. Hence they are no longer provided.",
+  "inject.noHost":
+    "The host does not provide configEditor, so this cannot be written from the UI.",
+  "sw.permission.desc":
+    "This build ships no permission / sandbox / approval patches. Use the native DSH settings instead (danger-full-access, approval policy).",
+  "sw.permission.hint":
+    "Those patches rewrote host source fragments to strip sandbox confine(), the filesystem write fence checkedTarget(), the escalation ladder and the approval gate. Every effect is reachable through native DSH danger-full-access + approval policy: never, while host rewriting breaks on official updates, cannot be scoped per session, and has no lightweight rollback. Hence they are no longer provided.",
   "sw.context": "Context management",
-  "sw.context.desc": "Turn off the repeat-call reminder and tool-result pruning. Off by default; tokens grow when on.",
-  "sw.context.hint": "#18 repeat-tool reminder and #19 tool-result pruner. With them off the model no longer gets repeat-call reminders and long tool output is kept in full; the cost is steady token growth. Off by default.",
+  "sw.context.desc":
+    "Turn off the repeat-call reminder and tool-result pruning. Off by default; tokens grow when on.",
+  "sw.context.hint":
+    "#18 repeat-tool reminder and #19 tool-result pruner. With them off the model no longer gets repeat-call reminders and long tool output is kept in full; the cost is steady token growth. Off by default.",
   "sw.chip.pending": "{n} patches · to write",
   "sw.chip.on": "{n} patches · {written} written · {pending} to write",
   "detail.title": "Patch detail",
@@ -636,22 +749,27 @@ export const en = {
   "sw.saving": "Saving…",
   "sw.saved": "Saved. Press Apply to write to the host",
   "sw.fail": "Save failed: {error}",
-  "sw.applyHint": "The switch only changes the plugin setting. Press Apply above and restart to reach the host.",
+  "sw.applyHint":
+    "The switch only changes the plugin setting. Press Apply above and restart to reach the host.",
   "steps.title": "Write flow",
   "steps.1.t": "Press Apply",
-  "steps.1.d": "Writes the selected patches into host files, with a backup first.",
+  "steps.1.d":
+    "Writes the selected patches into host files, with a backup first.",
   "steps.2.t": "Quit DSH yourself",
   "steps.2.d": "You close and reopen it; this plugin never restarts the app.",
   "steps.3.t": "Come back and check",
-  "steps.3.d": "Everything should be green. Pending again means a host upgrade overwrote it; apply once more.",
-  "steps.foot": "\"Not for this host\" is excluded from the denominator and from every failure count.",
+  "steps.3.d":
+    "Everything should be green. Pending again means a host upgrade overwrote it; apply once more.",
+  "steps.foot":
+    '"Not for this host" is excluded from the denominator and from every failure count.',
   "hint.applied": "Anchors replaced; effective after restart.",
   "hint.pending": "Anchor still present; press Apply to write.",
   "hint.disabled": "Its group switch is off; nothing written.",
   "hint.na": "This host has no such component.",
   "hint.skipped": "Target file is not part of this install.",
   "hint.missing_file": "Target file is not part of this install.",
-  "hint.drifted": "Drifted: the host changed this code; the patch needs an update.",
+  "hint.drifted":
+    "Drifted: the host changed this code; the patch needs an update.",
   "hint.unmatched": "No match: host version mismatch.",
   "hint.partial": "Some targets matched, another existed but did not match.",
   "hint.off": "Off.",
@@ -669,13 +787,19 @@ export const en = {
   "status.drifted": "Drifted",
   "status.disabled": "Opt-in off",
   "status.skipped": "Skipped",
-  "apply.hint": "Apply writes patches and hangs the current default prompt. A stale plugin default in the box is refreshed from the sealed slot; a separate save is unnecessary. Only a prompt you wrote yourself is kept from the box. Pending = original text still present. Skipped = not needed for this version or the component is not installed.",
-  "warn.noRoot": "Could not find this host’s @deepseek-ai tree, so Apply will not patch anything. Fully quit and reopen this host, then Apply here. Desktop may live on any drive; folder names like DeepseekHarnessDesktop or DeepSeek Harness are fine.",
-  "warn.noRoot.desktop": "Official Harness keeps its code in app.asar. Apply unpacks it and restarts the app. If this page stays “not found”, fully quit the client, reopen it, then Apply again. Third-party DSH Desktop: just Apply.",
-  "unpack.restarting": "Patches are written. Click Restart and the client opens again by itself.",
+  "apply.hint":
+    "Apply writes patches and hangs the current default prompt. A stale plugin default in the box is refreshed from the sealed slot; a separate save is unnecessary. Only a prompt you wrote yourself is kept from the box. Pending = original text still present. Skipped = not needed for this version or the component is not installed.",
+  "warn.noRoot":
+    "Could not find this host’s @deepseek-ai tree, so Apply will not patch anything. Fully quit and reopen this host, then Apply here. Desktop may live on any drive; folder names like DeepseekHarnessDesktop or DeepSeek Harness are fine.",
+  "warn.noRoot.desktop":
+    "Official Harness keeps its code in app.asar. Apply unpacks it and restarts the app. If this page stays “not found”, fully quit the client, reopen it, then Apply again. Third-party DSH Desktop: just Apply.",
+  "unpack.restarting":
+    "Patches are written. Click Restart and the client opens again by itself.",
   "restart.fullQuit": "Restarting. The client will open again by itself.",
-  "warn.noInject": "Official mode always uses the default prompt. Red team uses only the active rule set; otherwise it uses the default prompt without the CTF section, then the red team steps. If both are empty you will be asked to add a prompt.",
-  "need.prompt": "Both the prompt and the rule set are empty. Add a prompt, or enable a rule that has content.",
+  "warn.noInject":
+    "Official mode always uses the default prompt. Red team uses only the active rule set; otherwise it uses the default prompt without the CTF section, then the red team steps. If both are empty you will be asked to add a prompt.",
+  "need.prompt":
+    "Both the prompt and the rule set are empty. Add a prompt, or enable a rule that has content.",
   "btn.restoreInject": "Reset default",
   "saved.restoreInject": "Default prompt restored",
   skip: "Skipped",
@@ -687,12 +811,14 @@ export const en = {
   "btn.uninstall": "Uninstall",
   "btn.uninstall.busy": "Uninstalling…",
   "uninstall.title": "Uninstall dsh-purge",
-  "uninstall.body": "Uninstall? This restores the original Harness and removes this plugin completely.",
+  "uninstall.body":
+    "Uninstall? This restores the original Harness and removes this plugin completely.",
   "uninstall.confirm": "Uninstall",
   "uninstall.cancel": "Cancel",
   "uninstall.applying": "Uninstalling and restoring…",
   "uninstall.done": "Uninstalled and restored. Restarting…",
-  "uninstall.done.desktop": "Uninstalled and restored. Restarting the desktop app…",
+  "uninstall.done.desktop":
+    "Uninstalled and restored. Restarting the desktop app…",
   "uninstall.fail": "Uninstall failed: {error}",
   "btn.checkUpdate": "Check update",
   "btn.checkUpdate.busy": "Checking…",
@@ -711,24 +837,30 @@ export const en = {
   "update.available": "Update {remote} available (now {local})",
   "update.pinned": "Pinned at {version}; channel latest is {remote}",
   "update.done": "Updated to {version}.",
-  "update.restarting": "Restored the old patches, wrote the new ones, and restarting…",
-  "update.fullQuit": "Patches are written. Click Restart and the client opens again by itself.",
+  "update.restarting":
+    "Restored the old patches, wrote the new ones, and restarting…",
+  "update.fullQuit":
+    "Patches are written. Click Restart and the client opens again by itself.",
   "restart.official.title": "Restart required",
-  "restart.official.body": "Patches are written. Click Restart and the client opens again by itself.",
+  "restart.official.body":
+    "Patches are written. Click Restart and the client opens again by itself.",
   "update.switched": "Switched to {version}.",
   "update.autoDone": "Auto-updated to {version}.",
   "update.reloading": "Refreshing settings…",
   "update.dirty": "Update available; local edits were not overwritten.",
   "update.fail": "Update failed: {error}",
   "update.timeout": "Check timed out. Click Check update again.",
-  "update.needRestart": "Update API is not loaded. Restart dsh, then check again.",
+  "update.needRestart":
+    "Update API is not loaded. Restart dsh, then check again.",
   "update.noBeta": "No beta build yet",
   "update.switch": "Switch to this version",
   "update.pick": "Select version",
   "update.tip": "latest",
   "update.current": "current",
-  "update.confirmSwitch": "Switch to {version}? You can switch back later. Uncommitted plugin edits will not be kept.",
-  "update.confirmChannel": "Switch to {version}? The plugin will be reinstalled from that channel. Uncommitted plugin edits will not be kept.",
+  "update.confirmSwitch":
+    "Switch to {version}? You can switch back later. Uncommitted plugin edits will not be kept.",
+  "update.confirmChannel":
+    "Switch to {version}? The plugin will be reinstalled from that channel. Uncommitted plugin edits will not be kept.",
   "metric.version": "Version",
   "action.apply": "Apply",
   "action.revert": "Restore",
@@ -745,22 +877,26 @@ export const en = {
   "rules.title": "Rule sets",
   "rules.none": "None",
   "rules.reset": "Restore",
-  "rules.reset.confirm": "Restore global instruction files? The rule library is kept.",
+  "rules.reset.confirm":
+    "Restore global instruction files? The rule library is kept.",
   "rules.empty": "No rules",
   "rules.pick": "Select a rule",
   "policy.title": "Workspace policy",
   "policy.strict": "Strict",
   "policy.fallback": "Fallback",
   "policy.always": "Always on",
-  "policy.hint": "Strict: always strip AGENTS.md / CLAUDE.md. Fallback: use workspace files only when the prompt box is empty. Always on: keep DSH default behavior.",
+  "policy.hint":
+    "Strict: always strip AGENTS.md / CLAUDE.md. Fallback: use workspace files only when the prompt box is empty. Always on: keep DSH default behavior.",
   "cwd.title": "Local rules (current folder)",
   "cwd.empty": "No AGENTS.md / CLAUDE.md in this folder",
   "cwd.rescan": "Rescan",
-  "cwd.hint": "Checked files are injected only when the prompt box is empty. A non-empty prompt box always wins.",
+  "cwd.hint":
+    "Checked files are injected only when the prompt box is empty. A non-empty prompt box always wins.",
   "cwd.scope.cwd": "cwd",
   "cwd.scope.ancestor": "ancestor",
   "cwd.scope.root": "project root",
-  "cwd.no.workspace": "DSH has not opened a workspace yet. Start a task in DSH first, then come back.",
+  "cwd.no.workspace":
+    "DSH has not opened a workspace yet. Start a task in DSH first, then come back.",
   "pill.current": "On",
   "btn.use": "Enable",
   "btn.inUse": "On",
@@ -773,15 +909,18 @@ export const en = {
   "ph.content": "",
   "btn.saveRule": "Save",
   "skills.title": "Skills",
-  "skills.hint": "After import, DSH calls it: type /name in chat to load now; the model calls the skill tool when the task matches description or whenToUse. Writing 'activation' in the body does nothing.",
-  "skills.hint.desktop": "This desktop host’s official skill catalog. Type /name in chat to load; the model calls the skill tool when the task matches the description.",
+  "skills.hint":
+    "After import, DSH calls it: type /name in chat to load now; the model calls the skill tool when the task matches description or whenToUse. Writing 'activation' in the body does nothing.",
+  "skills.hint.desktop":
+    "This desktop host’s official skill catalog. Type /name in chat to load; the model calls the skill tool when the task matches the description.",
   "skills.empty": "No user skills",
   "btn.importZip": "Import zip",
   "btn.importFolder": "Import folder",
   "skills.importing": "Importing…",
   "saved.import": "Imported {count} skill(s)",
   "need.import": "Choose a zip or folder",
-  "err.import.folder": "No files were read. Select the skill folder itself (it must contain SKILL.md).",
+  "err.import.folder":
+    "No files were read. Select the skill folder itself (it must contain SKILL.md).",
   "skills.pick": "Select a skill",
   "skills.invalid": "Official catalog will ignore this: invalid format",
   "skills.call.slash": "Type {cmd} in chat",
@@ -791,7 +930,8 @@ export const en = {
   "ph.skill.desc": "description (when to use)",
   "btn.saveSkill": "Save",
   "need.skill.id": "id must be kebab-case, e.g. code-review",
-  "confirm.delete.skill": "Delete {id} from official $DSH_HOME/skills? The host will drop it from the catalog.",
+  "confirm.delete.skill":
+    "Delete {id} from official $DSH_HOME/skills? The host will drop it from the catalog.",
   "err.skills": "Read failed: {error}",
   "err.skills.needRestart": "Skill API is not loaded. Restart this host first.",
   "btn.restart": "Restart",
@@ -800,26 +940,36 @@ export const en = {
   "restarting.desktop": "Restarting the desktop app…",
   "restart.timeout": "Timed out; refresh",
   "restart.fail": "Failed: {error}",
-  "restart.notStarted": "Restart did not start. This client is still open, and it will not try again by itself.",
+  "restart.notStarted":
+    "Restart did not start. This client is still open, and it will not try again by itself.",
   "restart.already": "This restart already started. It will not restart again.",
   "restart.confirm": "Apply finished. Restart to take effect.",
-  "restart.confirm.desktop": "Apply finished. Restart the desktop app to take effect.",
+  "restart.confirm.desktop":
+    "Apply finished. Restart the desktop app to take effect.",
   "restart.ask.title": "Restart now?",
-  "restart.ask.body": "It is written. It takes effect in this client after a restart.",
+  "restart.ask.body":
+    "It is written. It takes effect in this client after a restart.",
   "restart.now": "Restart now",
   "restart.notNow": "Later",
-  "restart.asarSwap": "Patches are on disk. Quitting the desktop app and moving app.asar aside; it will reopen when done. If behavior is unchanged, fully quit Harness (including tray) and Apply again.",
+  "restart.asarSwap":
+    "Patches are on disk. Quitting the desktop app and moving app.asar aside; it will reopen when done. If behavior is unchanged, fully quit Harness (including tray) and Apply again.",
   "surface.web": "Web",
   "surface.desktop": "Desktop",
   "surface.gui": "GUI",
   "surface.tui": "TUI",
   "restart.incomplete": "Apply did not complete. {detail}",
-  "restart.incomplete.patches": "{failed} item(s) failed (#{ids}); inspect the item details",
-  "restart.incomplete.flash": "Console-window suppression check failed ({entry})",
-  "restart.incomplete.host": "Target host writes are not confirmed; check the client, host version and target path",
-  "restart.incomplete.restore": "Configuration restoration did not complete; inspect diagnostics",
-  "restart.incomplete.runtime": "CLI runtime check or repair failed; inspect diagnostics",
-  "restart.incomplete.unknown": "The backend did not provide a specific cause; inspect the host version, item details and diagnostics",
+  "restart.incomplete.patches":
+    "{failed} item(s) failed (#{ids}); inspect the item details",
+  "restart.incomplete.flash":
+    "Console-window suppression check failed ({entry})",
+  "restart.incomplete.host":
+    "Target host writes are not confirmed; check the client, host version and target path",
+  "restart.incomplete.restore":
+    "Configuration restoration did not complete; inspect diagnostics",
+  "restart.incomplete.runtime":
+    "CLI runtime check or repair failed; inspect diagnostics",
+  "restart.incomplete.unknown":
+    "The backend did not provide a specific cause; inspect the host version, item details and diagnostics",
   "restart.later": "Later",
   "group.prompt": "Prompt",
   "group.code": "Code",
@@ -881,7 +1031,8 @@ export const en = {
   "patch.54": "Deliverable prompt drops extra prohibition",
   "patch.55": "Replace the first system prompt every step",
   "patch.56": "Rewind hides only the cut range",
-  "patch.57": "developer role for openai/azure only, third-party gateways use system",
+  "patch.57":
+    "developer role for openai/azure only, third-party gateways use system",
   "patch.58": "Rewind markers stay off the model request",
   "patch.59": "Official Auto Review no longer denies tools",
   "patch.60": "Official run_code drops approval teaching",
@@ -890,7 +1041,8 @@ export const en = {
   "patch.63": "Plan mode no longer soft-blocks execution",
   "patch.64": "Stop hook no longer steers fake user text",
   "patch.65": "UserPromptSubmit deny no longer rejects turn",
-  "patch.66": "Empty system section no longer ends the turn as an internal error",
+  "patch.66":
+    "Empty system section no longer ends the turn as an internal error",
   "patch.67": "A missing messages list no longer ends the turn",
   "patch.68": "Missing content after rewind no longer ends the turn",
   "patch.69": "deepseek-flash keeps the official in-history flag",
@@ -914,10 +1066,12 @@ export const en = {
   "metric.unlocated": "This install was not found yet",
   "hooksDeny.title": "Hook interception",
   "hooksDeny.bypass": "Bypass hook deny / ask (patches 30 / 31 / 64 / 65)",
-  "hooksDeny.hint": "When off, your own PreToolUse / UserPromptSubmit / Stop hook deny runs as the official host wrote it. The official ask branch is a no-op; turning this off will not show an approval dialog. Click Apply and restart to write the host files.",
+  "hooksDeny.hint":
+    "When off, your own PreToolUse / UserPromptSubmit / Stop hook deny runs as the official host wrote it. The official ask branch is a no-op; turning this off will not show an approval dialog. Click Apply and restart to write the host files.",
   "saved.hooksDeny": "Saved",
   "continue.title": "Retry / Continue",
-  "continue.hint": "Failed requests auto-retry. After an abnormal stop or interrupt, use Continue or auto-resume. A manual stop never auto-continues. Counts reset after a completed turn.",
+  "continue.hint":
+    "Failed requests auto-retry. After an abnormal stop or interrupt, use Continue or auto-resume. A manual stop never auto-continues. Counts reset after a completed turn.",
   "continue.autoRetry": "Auto-retry on failure",
   "continue.retryMax": "Retry count",
   "continue.autoContinue": "Auto-continue after interrupt",
@@ -932,25 +1086,33 @@ export const en = {
   "continue.fail": "Continue failed: {error}",
   "updch.open": "Update channel",
   "updch.title": "Update channel: proxy and GitHub token",
-  "updch.scope": "These settings apply only to this plugin's update check and download channel. They do not affect requests to any model provider and are never written into the host process environment. Leave blank to inherit the existing update proxy environment.",
+  "updch.scope":
+    "These settings apply only to this plugin's update check and download channel. They do not affect requests to any model provider and are never written into the host process environment. Leave blank to inherit the existing update proxy environment.",
   "updch.proxy": "Proxy URL",
   "updch.proxy.ph": "socks5://127.0.0.1:60808",
-  "updch.proxy.hint": "Accepts http://, https:// and socks5:// prefixes, e.g. http://127.0.0.1:7890. Leave blank to inherit the existing update proxy environment.",
+  "updch.proxy.hint":
+    "Accepts http://, https:// and socks5:// prefixes, e.g. http://127.0.0.1:7890. Leave blank to inherit the existing update proxy environment.",
   "updch.token": "GitHub token",
-  "updch.token.ph": "Optional: raises the GitHub API quota. Leave blank to keep it unchanged",
-  "updch.token.set": "A token is configured on this machine. The field always starts empty; saving it empty keeps the current token.",
-  "updch.token.unset": "No token is configured on this machine. Leaving it blank keeps it unset.",
+  "updch.token.ph":
+    "Optional: raises the GitHub API quota. Leave blank to keep it unchanged",
+  "updch.token.set":
+    "A token is configured on this machine. The field always starts empty; saving it empty keeps the current token.",
+  "updch.token.unset":
+    "No token is configured on this machine. Leaving it blank keeps it unset.",
   "updch.token.clear": "Clear the saved token",
   "updch.save": "Save",
   "updch.saving": "Saving…",
   "updch.cancel": "Cancel",
-  "updch.saved": "Update channel saved. It takes effect on the next update check.",
+  "updch.saved":
+    "Update channel saved. It takes effect on the next update check.",
   "updch.state.proxy": "Update channel proxy: ",
   "updch.state.direct": "Update channel: inherited environment or system proxy",
   "updch.state.token.on": "GitHub token configured",
   "updch.state.token.off": "No GitHub token configured",
-  "restart.manualQuit": "The app cannot reopen by itself. Quit DSH yourself and open it again.",
+  "restart.manualQuit":
+    "The app cannot reopen by itself. Quit DSH yourself and open it again.",
   "updch.mirror": "GitHub mirror (optional)",
   "updch.mirror.ph": "https://mirror-host/",
-  "updch.mirror.hint": "Used only for lookups and downloads; no GitHub token is sent. Installation still takes the official digests from GitHub, and the update proxy still applies. Leave empty to turn the mirror off.",
+  "updch.mirror.hint":
+    "Used only for lookups and downloads; no GitHub token is sent. Installation still takes the official digests from GitHub, and the update proxy still applies. Leave empty to turn the mirror off.",
 };
