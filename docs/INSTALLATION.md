@@ -11,23 +11,23 @@
 
 <a id="android-profile-access"></a>
 
-### dsh-go 手机本机引擎提示 EACCES
+### dsh-go 휴대폰 로컬 엔진에서 EACCES 가 날 때
 
-手机本机引擎使用 Android 分配给 App 的身份读写 profile。proot 终端中显示的 `root` 可能是模拟身份。宿主 Android 的真实 root 可以写出只有它自己能读的文件，导致安装命令成功，App 下次启动却读不到自己的 `package.json`。使用 App 内插件管理，或从该 App 自己的终端操作。手机通过 SSH 连接电脑时，要检查的是电脑上的 profile。
+휴대폰 로컬 엔진은 Android 가 App 에 배정한 신원으로 profile 을 읽고 씁니다. proot 터미널에 보이는 `root` 는 가장된 신원일 수 있습니다. 호스트 Android 의 진짜 root 는 자기만 읽을 수 있는 파일을 쓸 수 있어서, 설치 명령은 성공하는데 다음에 App 을 열면 자기 `package.json` 을 읽지 못하는 일이 생깁니다. App 안의 플러그인 관리 화면을 쓰거나, 그 App 자신의 터미널에서 작업하세요. 휴대폰에서 SSH 로 PC 에 접속한 경우라면 점검 대상은 PC 쪽 profile 입니다.
 
-遇到 `EACCES` 时，在 **App 自己的终端**核对报错所指的 profile。以下是默认 web profile 的只读检查，使用其他 profile 时把最后的 `web` 改成实际名称。
+`EACCES` 가 나면 **App 자신의 터미널**에서 오류가 가리키는 profile 을 확인하세요. 아래는 기본 web profile 의 읽기 전용 점검이고, 다른 profile 을 쓴다면 마지막 `web` 을 실제 이름으로 바꿉니다.
 
 ```sh
 profile="${DSH_HOME:-$HOME/.dsh}/profiles/web"
 ls -ldn "$profile" "$profile/package.json" "$profile/node_modules/.bin" "$profile/.plugin-manager"
 if [ -r "$profile/package.json" ]; then
-  echo '当前身份可读 package.json'
+  echo '현재 신원으로 package.json 을 읽을 수 있습니다'
 else
-  echo '请核对上面的路径、目录遍历权限和文件属主'
+  echo '위 경로, 디렉터리 통과 권한, 파일 소유자를 확인하세요'
 fi
 ```
 
-proot 显示的数字 UID 也可能经过映射，以 App 身份的实际读取结果为准。若报错是 `rename`，另核对错误中列出的父目录是否允许 App 写入和遍历。缺少某个可选目录本身不能证明权限有问题。保留原始路径和错误码，避免对整个 App 数据目录递归改权限。
+proot 가 보여 주는 숫자 UID 도 매핑된 값일 수 있으니, App 신원으로 실제 읽은 결과를 기준으로 판단하세요. 오류가 `rename` 이라면 오류에 나온 부모 디렉터리에 App 이 쓰고 통과할 수 있는지도 함께 봅니다. 선택 디렉터리가 하나 없다는 것만으로 권한 문제라고 단정할 수는 없습니다. 원래 경로와 오류 코드를 보존하고, App 데이터 디렉터리 전체의 권한을 재귀적으로 바꾸지 마세요.
 
 <a id="install-addresses"></a>
 
