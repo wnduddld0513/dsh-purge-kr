@@ -110,7 +110,7 @@ UI와 설치 프로토콜은 DSH가 제공하고, 인덱스와 플러그인은 �
 아래 명령은 **`dsh` 명령이 설치되어 있고 `web` profile을 사용하는 CLI/Web 사용자**를 위한 것입니다. macOS/Linux 터미널이나 Windows PowerShell에서 실행하세요. 데스크톱 사용자는 위 UI를 먼저 사용하시기 바랍니다. 플러그인을 설치하려고 `npx`로 다른 호스트를 내려받지 마세요.
 
 ```sh
-dsh plugin --profile web add "https://github.com/wnduddld0513/dsh-purge-kr/releases/download/v1.7.20/dsh-purge-community-1.7.20.tgz"
+dsh plugin --profile web add "https://github.com/wnduddld0513/dsh-purge-kr/releases/download/v1.7.24/dsh-purge-community-1.7.24.tgz"
 ```
 
 `web`은 실제로 기동한 profile과 일치해야 하고, 사용자 지정 데이터 디렉터리는 그 인스턴스의 `DSH_HOME`을 따릅니다. 이 명령은 이번 릴리스의 고정 버전 URL을 사용하며, `npm install -g`도 아니고 순수 npm 패키지 이름 설치도 아닙니다. 이 프로젝트는 GitHub 릴리스로 배포하므로 **`add dsh-purge`나 `add dsh-purge-community`로 바꾸지 마세요.** 공식 CLI 설치에는 우리 설치기의 릴리스 SHA256 대조나 마이그레이션 스냅샷이 없습니다. 그것이 필요하면 방법 3을 선택하세요. [공식 CLI 설치 안내](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.zh.md)
