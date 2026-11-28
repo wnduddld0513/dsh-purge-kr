@@ -1,6 +1,7 @@
 import React from "react";
 import * as ReactDOM from "react-dom";
 import { createRoot } from "react-dom/client";
+import { ko } from "../src/shared/locale.js";
 
 const slots = new Map();
 window.__ModuleLoader__ = {
@@ -108,9 +109,9 @@ window.testEntries = async () => {
       () =>
         document
           .querySelector("#row .dshpp-strip")
-          ?.textContent.includes("evidence.unknown") &&
+          ?.textContent.includes(ko["evidence.unknown"]) &&
         document.querySelector("#row .dshpp-fold-n")?.textContent ===
-          "detail.unknown",
+          ko["detail.unknown"],
       "failed refresh invalidates both views",
     );
     second = "pending";

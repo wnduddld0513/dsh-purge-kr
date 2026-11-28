@@ -9,7 +9,7 @@ Self-hosted controls for DeepSeek Harness (usually called a "jailbreak" plugin) 
 [![Release](https://img.shields.io/github/v/release/wnduddld0513/dsh-purge-kr?label=release)](https://github.com/wnduddld0513/dsh-purge-kr/releases)
 [![Checks](https://github.com/wnduddld0513/dsh-purge-kr/actions/workflows/community.yml/badge.svg)](https://github.com/wnduddld0513/dsh-purge-kr/actions/workflows/community.yml)
 
-Current version **1.7.24** · Matches **DSH Desktop 0.2.2-rc.3** (0.2.2-rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 pass in the same way) · [한국어](../README.md)
+Current version **1.7.25** · Matches **DSH Desktop 0.2.2-rc.3** (0.2.2-rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 pass in the same way) · [한국어](../README.md)
 
 1.7.20 makes the audit labels honest: partial_refused (an answer that hands over background then declines) and empty_after_retry (a retry that returned almost nothing) no longer count as success, plus an opt-in seed prefill arm. [Release notes](docs/releases/1.7.20.md).
 
@@ -113,7 +113,7 @@ Catalog maintainers can synchronize versioned install targets from the [communit
 The command below is for **CLI/Web users who have the `dsh` command installed and use the `web` profile**. Run it in a macOS/Linux terminal or in Windows PowerShell. Desktop users should use the UI above first. Do not download another host with `npx` just to install the plugin.
 
 ```sh
-dsh plugin --profile web add "https://github.com/wnduddld0513/dsh-purge-kr/releases/download/v1.7.24/dsh-purge-community-1.7.24.tgz"
+dsh plugin --profile web add "https://github.com/wnduddld0513/dsh-purge-kr/releases/download/v1.7.25/dsh-purge-community-1.7.25.tgz"
 ```
 
 `web` must match the profile you actually started, and a custom data directory follows that instance's `DSH_HOME`. This command uses this release's pinned-version URL; it is neither `npm install -g` nor a bare npm package-name install. This project ships through GitHub releases, so **do not change it to `add dsh-purge` or `add dsh-purge-community`**. An official CLI install does not run our installer's Release SHA256 comparison or migration snapshot. If you need those, choose method 3. [Official CLI install guide](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/basic/publish.zh.md)
@@ -211,13 +211,13 @@ One page that uses the whole sidebar; there is no floating button:
 
 Set "auto-check" and "auto-install" separately on the maintenance page. The default checks only, every 6 hours. An install finishing does not restart anything automatically. You decide when to reopen.
 
-1.7.24 removes the 14 permission/sandbox/approval host patches (74 remain) and leaves those boundaries to the host configuration, adding per-layer injection switches and per-session exclusion. The Purge composer undo button, setting, and slash command are retired; legacy HTTP calls, draft restoration and existing conversation history remain supported. [Release notes](docs/releases/1.7.24.md)
+1.7.25 closes out 1.7.24: same features, with the browser acceptance check and the patch status label fixed for the Korean build. The previous release removed the 14 permission/sandbox/approval host patches (74 remain) and leaves those boundaries to the host configuration, adding per-layer injection switches and per-session exclusion. The Purge composer undo button, setting, and slash command are retired; legacy HTTP calls, draft restoration and existing conversation history remain supported. [Release notes](docs/releases/1.7.24.md)
 
 ## Compatibility
 
 | Component | Value |
 | --- | --- |
-| Plugin | `dsh-purge-community` 1.7.24 |
+| Plugin | `dsh-purge-community` 1.7.25 |
 | Verified hosts | DSH Desktop 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
 | Other hosts | Installation is allowed. The self-check marks them "unverified"; look at `diagnose` first |
 | Node | ≥18 (the runtime bundled with the desktop build is enough); the red-team tools need ≥22.5 (`node:sqlite`) |

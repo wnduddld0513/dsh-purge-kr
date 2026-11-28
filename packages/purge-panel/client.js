@@ -10399,7 +10399,7 @@ function statusLabel(st, t) {
   if (st === "missing_file") return t("file.missing_file");
   if (st === "unknown" || st === "unreadable") return t("file." + st);
   if (st === "unlocated") return t("status.unlocated");
-  if (st === "na") return t("status.na");
+  if (st === "na") return t("health.na");
   return st || t("unknown");
 }
 var LAYER_GROUP = {
