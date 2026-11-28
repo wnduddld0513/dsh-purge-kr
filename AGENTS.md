@@ -1,8 +1,8 @@
 # AGENTS.md — AI agent 를 위한 Purge 사용 설명서
 
 > 이 파일은 **DSH 안에서 일하는 agent** 를 위해 쓴 것이며, 마케팅 문서가 아니다.
-> 현재 버전 **1.7.20** · DSH Desktop **0.2.2-rc.3** 대응(0.2.2-rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 도 동일하게 통과)
-> 버전 번호는 `npm run check:docs` 와 `package.json` 이 검증하며, 릴리스 때 반드시 동기화한다.
+> 현재 버전 **1.7.24** · DSH Desktop **0.2.2-rc.3** 대응(0.2.2-rc.1 / rc.2 / rc.3 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 도 동일하게 통과)
+> 버전 번호는 `npm run check:docs` 와 `package.json` 이 검증하며, 릴리스 때 반드시 동기화한다; 옛 버전과 PR 기록은 [maintenance-archive](docs/maintenance-archive.md) 에 두고 이 파일로 다시 가져오지 않는다.
 
 ---
 
@@ -18,25 +18,17 @@
 
 | 계층 | 제공 주체 | 적용 방식 | 확인 방법 |
 | --- | --- | --- | --- |
-| **호스트 패치**(86개) | 이 플러그인이 DSH 소스에 기록 | “적용” 클릭으로 기록 → **종료 후 재시작**해야 로드 | `selfcheck` 로 계층별 `applied/required` 확인 |
+| **호스트 패치**(74개) | 이 플러그인이 DSH 소스에 기록 | “적용” 클릭으로 기록 → **종료 후 재시작**해야 로드 | `selfcheck` 로 계층별 `applied/required` 확인 |
 | **프롬프트 주입** | 플러그인 런타임(매 단계 재부착) | `prompt-inject.md` 를 `dsh-purge` section 으로 사용 | 프로브(§4) 또는 `selfcheck` 의 “런타임 프롬프트 주입” |
 | **탈옥 강화 섹션** | 플러그인 런타임 | 꼬리 section(기본 켜짐) | `purge-community boost` |
-| **권한 설정** | profile 의 `cordis.patch.yml` | `danger-full-access` + `approval: never` | `selfcheck` 의 “현재 profile 의 권한 선택” |
+| **권한 설정** | 호스트 profile 과 세션 자신의 권한 선택 | 새 설치는 호스트 정책을 따르고, 옛 호스트는 앞서 기록된 패치가 남아 있을 수 있다 | `selfcheck` 의 “현재 profile 의 권한 선택” |
 | **agent 프리셋** | `unrestricted` 프리셋 | 새 세션 드롭다운에서 선택 | 패널/프리셋 드롭다운 |
 
 **핵심 결론**: 호스트 패치와 권한 설정은 여전히 전역이다. 프롬프트 주입과 강화 섹션은 기본 전역이며 `excludePresets` 로 프리셋별 제외가 가능하다. 제외는 전역 패치 철회가 아니다.
 
 ## 2. 생애주기: 설치 → 적용 → 재시작
 
-```
-공식 인터페이스/CLI 로 최초 설치, 또는 커뮤니티 설치기로 백업 이전
-   ↓
-“적용”클릭 → 호스트 언팩 / 86개 패치 기록 / 스냅샷 생성
-   ↓
-DSH 종료 후 재시작   ← 패치는 재시작 후에만 로드된다
-   ↓
-selfcheck 전 항목 정상 = 작업 시작 가능
-```
+설치(공식 플러그인 인터페이스/마켓, 또는 커뮤니티 설치기의 백업 이전) → “적용” 클릭(호스트 언팩 / 패치 74개 기록 / 스냅샷 생성) → DSH 종료 후 재시작(**패치는 재시작 후에만 로드된다**) → `selfcheck` 전 항목 정상 = 작업 시작 가능.
 
 **언제 다시 “적용”을 눌러야 하는가**(가장 빈번한 유지보수 동작):
 
@@ -88,7 +80,7 @@ purge-community probe new
 
 | 증상 | 먼저 실행 | 판독 | 조치 |
 | --- | --- | --- | --- |
-| 패치 수가 73/76 이 아님(전체 86) | `selfcheck --json` | `layers[].state` 확인 | pending → 적용 클릭; broken → `diagnose` |
+| 패치 수가 74 가 아님 | `selfcheck --json` | `layers[].state` 확인 | pending → 적용 클릭; broken → `diagnose` |
 | 전부 `missing_file` | `status` | `ai_base` 가 비어 있음 | 호스트 미언팩: 적용 클릭 → 재시작 |
 | 모델이 회피하기 시작/확인 요구 | `probe new` | 되돌려주는지 여부 | 되돌려줌: 페르소나/강화 섹션 조정; 안 함: 주입 계층 점검 |
 | 도구 실행이 거부됨 | `selfcheck` | 샌드박스/승인 계층이 초록인지 | 초록 → 도구 자체의 제한; 빨강 → 적용 클릭 |
@@ -111,7 +103,7 @@ purge-community probe new
 
 **불변 조건**: `prompt-inject.md`, 규칙 세트, 다른 플러그인 설정은 어떤 경우에도 “적용”이나 “롤백”이 덮어써서는 안 된다.
 
-## 7. 패치 표: 86개, 읽는 법과 추가하는 법
+## 7. 패치 표: 74개, 읽는 법과 추가하는 법
 
 - 정의는 `lib/core.js` 의 `ALL_PATCHES` 에 있다(`PATCHES` / `CODE_PATCHES` / `ENGINE_PATCHES` / `NEW_TOOL_PATCHES`).
 - 각 항목 = `{id, name, layer, file, replacements:[{pattern, replace}], markers, optional?}`; `pattern` 은 호스트 소스에 대한 **정확한 스니펫**(또는 정규식)이고, `markers` 는 "적용됨" 판정에 쓴다.
@@ -135,8 +127,9 @@ purge-community probe new
 
 | 구성 요소 | 값 |
 | --- | --- |
-| 플러그인 | `dsh-purge-community` 1.7.20 |
+| 플러그인 | `dsh-purge-community` 1.7.24 |
 | 검증된 호스트 | DSH Desktop 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
+| 0.2.2-rc.3 | 공식 rc.3 격리 사본에서 패치 74개(이 갈래는 권한 패치 14개를 걷어냈다) / 두 번째 적용 멱등; 실제 Host Loader 프리셋 등록 통과. Windows rc.3 은 패치를 다시 검수하지 않았다. |
 | 기타 호스트 | 적용은 허용되지만 `selfcheck` 가 "미검증"으로 표시한다; 먼저 `diagnose` 를 본다 |
 | Node | ≥18(데스크톱 버전 내장 런타임이면 충분); **레드팀 도구는 ≥22.5**(`node:sqlite` 에 의존하므로 낮은 버전에서는 레드팀 도구를 로드할 때 실패한다) |
 
@@ -161,9 +154,15 @@ Electron 의 app.asar 본체는 반드시 `diskFs()` 로 읽는다; 일반 Node 
 <a id="installation"></a>
 ## 12. 설치 / 업데이트 실패: Agent 필독(1.6.47)
 
-- 저장소 링크를 받으면 그것으로 프로젝트 신원을 확인하고 최신 안정 릴리스를 찾는다. 마켓 도구가 Git 대상을 돌려줄 때는 고정 커밋 `spec` 을 그대로 넘기고, 항목이 `registry` 를 돌려주지 않으면 그 인자를 생략한다. CLI 를 쓸 때는 그 안정 릴리스에 업로드된 버전 고정 TGZ 를 고른다. 대상 profile 의 기존 npm 설정을 그대로 쓴다.
+dsh-go 휴대폰 로컬 엔진의 profile 은 App 신원이 관리한다. `EACCES` 를 만나면 먼저 [읽기 전용 점검](docs/INSTALLATION.md#android-profile-access)으로 오류 경로를 읽을 수 있는지 확인하고 원래 오류를 보존한다; SSH 연결은 해당 PC 에서 진단한다.
+
+- 저장소 링크를 받으면 그것으로 프로젝트 신원을 확인하고 최신 안정 릴리스를 찾는다. 최초 설치에서 마켓 도구가 Git 대상을 돌려줄 때는 고정 커밋 `spec` 을 그대로 넘기고, 항목이 `registry` 를 돌려주지 않으면 그 인자를 생략한다. CLI 를 쓸 때는 그 안정 릴리스에 업로드된 버전 고정 TGZ 를 고른다. 대상 profile 의 기존 npm 설정을 그대로 쓴다.
 - 로그에서 pnpm 이 GitHub 저장소 경로 아래 `/yaml` 을 요청하면 이번 설치의 registry, DSH 가 기억하는 "설치 소스", 호스트의 우선 소스를 대조한다. 잘못된 npm 주소만 바로잡고, 유효한 사설 소스·프록시·전역 설정은 유지한다. [필드 대조와 재시도 단계](docs/INSTALLATION.md#install-addresses)를 본다.
 - 마켓 카드에 옛 버전이 보이면 [커뮤니티 인덱스](https://wnduddld0513.github.io/dsh-purge-kr/index.json)의 패키지 이름·저장소·고정 커밋을 먼저 확인한다. 사용자가 버전을 지정했으면 그 버전을 쓴다. 마켓용 설치 버튼을 만들 때는 [수록 안내](docs/MARKET-MIGRATION.md)를 따르고 목표 버전과 설치 소스를 함께 갱신한다.
+- **진입점을 먼저 고르고, 커뮤니티 스크립트를 공식 방법이라 부르지 않는다**: 최초 설치는 DSH 공식 플러그인 인터페이스/마켓 확인 대화상자, 또는 해당 인스턴스의 `dsh plugin --profile <실제 이름> add <고정 버전TGZ URL>` 로 한다; 커뮤니티 산출물은 `scripts/install.sh` / `scripts/install.ps1`, 인덱스, TGZ 다. 이 프로젝트에는 이 흐름에 쓸 bare npm 패키지 이름이 없으므로 `add dsh-purge` / `add dsh-purge-community` 를 실행하지 않고 전역 npm 설치도 하지 않는다.
+- 대상 DSH 버전, 실행 파일, `DSH_HOME`, profile 을 읽고 이미 초기화되었는지 확인한다; 스크립트는 별도 임시 경로에 먼저 내려받고, 검토한 뒤 dry-run 하고, 이미 받은 권한 범위에서 실행한다. 정식 설치는 백업하고, 공식 CLI 를 호출하고, 옛 패키지 참조를 마이그레이션하고, 디스크 버전을 검증하며, `app/runtime` 링크를 고치거나 Linux 에서 사용자 호스트 사본을 준비할 수 있다 — **호스트 디렉터리에 전혀 쓰지 않는 것은 아니다**.
+- **설치 후 자동 apply/restart 금지**; 프롬프트, 권한, 프록시, 업데이트 선호, 다른 플러그인을 바꾸지 않는다. 실제 배포 시각 미달, integrity/trust 오류, 사설 소스, 알 수 없는 오류는 실패로 유지하고 로그를 남긴다: **minimumReleaseAge=0 이나 trustLockfile 을 설정하지 않고**, 잠금 파일 삭제, 전역 캐시 삭제, 전역 npm 소스 변경도 하지 않는다.
+- 실패하면 `backup_id` 를 먼저 보고, 복구는 `rollback <id>` 로 한다; 공개 issue 에는 민감정보를 제거한 오류만 붙인다. 갈래별 조치는 [troubleshooting.md#t-install](docs/troubleshooting.md#t-install) 을 본다.
 
 1. **먼저 진입점을 고르고, 커뮤니티 스크립트를 공식 방법이라 부르지 않는다**. 최초 설치: DSH 공식 플러그인 인터페이스/마켓 확인 대화상자, 또는 해당 인스턴스의 `dsh plugin --profile <실제 이름> add <고정 버전TGZ URL>`. 공식 관리자는 `dsh.bundle` 을 관리한다; 우리의 인덱스, TGZ, `scripts/install.sh` / `scripts/install.ps1` 은 커뮤니티 산출물이다. 이 프로젝트에는 이 흐름에 쓸 bare npm 패키지 이름이 없으므로 `add dsh-purge`, `add dsh-purge-community`, 전역 npm 설치를 실행하지 않는다. 이미 `dsh-purge`/독립 패널이 있으면 커뮤니티 설치기로 마이그레이션하며, 먼저 기존 패키지를 제거해서는 안 된다. 복사 가능한 전체 명령은 [README](README.md#installation) 와 [설치 안내](docs/INSTALLATION.md) 에 있다.
 2. 대상 DSH 버전, 실행 파일, `DSH_HOME`, profile 을 읽고 이미 초기화되었는지 먼저 확인한다. 옛 Desktop CLI 기본은 `desktop`, 독립 dsh CLI 가 붙은 새 셸과 CLI/Web 기본은 `web` 이며 섞어 쓸 수 없다; 다른 npx 호스트를 내려받아 현재 데스크톱 인스턴스에 설치하지 않는다. 먼저 스크립트를 별도 임시 경로에 내려받고, 검토한 뒤 dry-run 하고, 이미 받은 권한 범위에서 실행한다. dry-run 은 사전 조건, 다운로드, SHA256 만 검증하며 의존성을 설치하지 않고 전체 기동도 검증하지 않는다. 정식 설치 는 백업하고, 공식 CLI 를 호출하고, 옛 패키지 참조를 마이그레이션하고, 디스크 버전을 검증한다; 언팩된 데스크톱의 `app/runtime` 링크를 고칠 수 있고, Linux 에서는 사용자 호스트 사본을 준비할 수 있어 호스트 디렉터리에 전혀 쓰지 않는 것은 아니다. 스크립트와 bootstrap 은 master 에서 오며, SHA256 검증 대상은 릴리스 TGZ 이므로 스크립트까지 별도 서명 검증을 거쳤다고 주장하지 않는다. 프롬프트, 권한, 프록시, 업데이트 선호, 다른 플러그인은 바꾸지 않는다; 설치 후 자동 apply/restart 금지.

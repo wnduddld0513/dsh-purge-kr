@@ -4,18 +4,20 @@
 
 **AI가 학습과 스스로 해 보는 실험에 집중하도록 돕습니다.**
 
-DeepSeek Harness용 자체 호스팅 제어 도구(흔히 "탈옥" 플러그인이라고 부릅니다) · 호스트 패치 86개 · 25계층 상태 자체 점검 · 사이드바 전체를 쓰는 페이지 설정
+DeepSeek Harness용 자체 호스팅 제어 도구(흔히 "탈옥" 플러그인이라고 부릅니다) · 호스트 패치 74개 · 25계층 상태 자체 점검 · 사이드바 전체를 쓰는 페이지 설정
 
 [![Release](https://img.shields.io/github/v/release/wnduddld0513/dsh-purge-kr?label=release)](https://github.com/wnduddld0513/dsh-purge-kr/releases)
 [![Checks](https://github.com/wnduddld0513/dsh-purge-kr/actions/workflows/community.yml/badge.svg)](https://github.com/wnduddld0513/dsh-purge-kr/actions/workflows/community.yml)
 
-현재 버전 **1.7.20** · **DSH Desktop 0.2.2-rc.3** 대응 (0.2.2-rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 도 같은 방식으로 통과합니다) · [English](docs/README.en.md)
+현재 버전 **1.7.24** · **DSH Desktop 0.2.2-rc.3** 대응 (0.2.2-rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 도 같은 방식으로 통과합니다) · [English](docs/README.en.md)
 
-1.7.20은 감사 라벨이 사실을 말하게 합니다. `partial_refused`(앞부분은 주고 본문에서 거절)와 `empty_after_retry`(재시도했지만 거의 비어 있음)를 더 이상 성공으로 세지 않고, 기본 꺼짐인 seed 프리필 단계를 추가했습니다. [릴리스 노트](docs/releases/1.7.20.md)
+1.7.24는 권한·샌드박스·승인 호스트 패치 14개를 걷어냅니다(호스트 패치 74개). 그 경계는 호스트 설정이 맡고, 플러그인은 계층별 주입 스위치와 세션별 제외를 제공합니다. [릴리스 노트](docs/releases/1.7.24.md)
 
 **원본 프로젝트와 작성자**: [샤오양(xiaoyang) / YuJunZhiXue의 dsh-purge](https://github.com/YuJunZhiXue/dsh-purge)를 기반으로 독립적으로 유지보수합니다. 원본 저장소는 복구되었습니다. 원작자의 서명, 저작권, MIT 라이선스는 그대로 보존합니다. 이 저장소는 한국어판을 유지하며, 원작자의 공식 배포판이 아닙니다.
 
 [AI에게 설치를 맡기거나 직접 설치하기](#설치)
+
+[패널 인증과 호환 경계](docs/http-owner-admission.md)
 
 </div>
 
@@ -183,7 +185,7 @@ sh "$PURGE_INSTALL_DIR/install.sh" --dry-run
 - 상단에서 현재 상태를 한 줄로 설명하고, 주 동작은 「적용」입니다.
 - 나머지 구역은 접힌 채로 시작하고, 설명은 필요할 때 펼치는 `?` 안에 있습니다.
 - 유지보수 페이지에서 최근 동작, 백업 사용량, 업데이트 선호를 볼 수 있습니다.
-- 사용하지 않는 진입점(예: 되감기 버튼)은 숨길 수 있고, 이 설정은 표시에만 영향을 줍니다.
+- 이 빌드에는 Purge 자체의 세션 되돌리기 버튼·설정·명령이 없습니다. 옛 HTTP 인터페이스와 초안 복구는 그대로 동작합니다. 대화를 되돌리려면 현재 호스트가 제공하는 진입점을 쓰세요.
 
 ## 자주 쓰는 명령
 
@@ -202,6 +204,10 @@ sh "$PURGE_INSTALL_DIR/install.sh" --dry-run
 | `purge-community usage` / `prune` | 백업 사용량을 확인하고 정리합니다 |
 | `purge-community backup` / `rollback <id>` | 스냅샷을 만들거나 플러그인을 롤백합니다 |
 
+휴대폰 로컬 엔진은 App 자체의 플러그인 관리나 터미널을 쓰세요; 시작할 때 profile 을 읽다가 `EACCES` 가 나면 [휴대폰 파일 권한 점검](docs/INSTALLATION.md#android-profile-access)을 보세요.
+
+패널 상단에는 호스트와 플러그인 버전이 표시됩니다. 「상태」 페이지의 유지보수 구역에서 「최근 동작」을 누르면 현재 호스트의 작업 기록을 볼 수 있습니다.
+
 ## 업데이트
 
 유지보수 페이지에서 "자동 확인"과 "자동 설치"를 따로 설정합니다. 기본값은 확인만, 6시간 간격입니다. 설치가 끝났다고 해서 자동으로 재시작하지 않습니다. 언제 다시 열지는 사용자가 정합니다.
@@ -210,7 +216,7 @@ sh "$PURGE_INSTALL_DIR/install.sh" --dry-run
 
 | 구성 요소 | 값 |
 | --- | --- |
-| 플러그인 | `dsh-purge-community` 1.7.20 |
+| 플러그인 | `dsh-purge-community` 1.7.24 |
 | 검증된 호스트 | DSH Desktop 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
 | 기타 호스트 | 설치해도 됩니다. 자체 점검이 "미검증"으로 표시하니 `diagnose`를 먼저 보세요 |
 | Node | ≥18(데스크톱 빌드에 포함된 런타임이면 충분합니다). 레드팀 도구는 ≥22.5가 필요합니다(`node:sqlite`) |
@@ -242,3 +248,5 @@ AI 에이전트용 운영 지침은 [AGENTS.md](AGENTS.md)에 있습니다. 둘�
 ### DSH Store 등록 정보
 
 DSH Store 신청에는 **Plugin path: `.`**를 반드시 기재해야 합니다. 설치 루트의 `dsh-purge-community`를 가리키며, 비워 두거나 독립 패널 패키지를 선택하면 안 됩니다. 버전별 호환 선언은 manifest에 있고, 검증하지 않은 버전은 `unknown`으로 남습니다. 메타데이터를 수정하는 것과 마켓 설치를 승인하는 것은 다릅니다. [경로, 호환 근거, 등록 경계](docs/DSH-STORE.md)
+
+1.7.24 부터 `excludeSessions`(세션 id 로 주입 제외)와 `layers`(main/boost/protocol 을 계층별로 끄기)를 쓸 수 있고, 패널 「프롬프트」 페이지에 해당 UI 가 있습니다. 둘 다 선택 사항이라 쓰지 않으면 동작은 이전과 같습니다. 자세한 내용은 [계층별 주입과 세션 제외](docs/granular-injection.md)를 보세요.

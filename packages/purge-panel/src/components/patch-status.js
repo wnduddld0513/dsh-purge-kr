@@ -60,10 +60,11 @@ export const LAYER_GROUP = {
 
 export const GROUP_ORDER = ["prompt", "code", "tools", "compat", "dsh20"];
 
-// 항목을 "누가 관리하는지"로 세 묶음으로 나눈다. 상태 페이지의 스위치와 집계도 이 기준을 따른다.
-export const PERMISSION_PATCH_IDS = [
-  6, 7, 8, 9, 10, 13, 14, 15, 16, 35, 51, 59, 60, 62,
-];
+// 패치를 "누가 관리하는지"로 세 묶음으로 나눈다. 상태 페이지의 스위치와 집계도 이 기준을 따른다.
+// 권한/샌드박스/승인 패치는 통째로 걷어냈다: 그 효과는 DSH 네이티브 danger-full-access +
+// approval policy 로 이미 달성되므로 호스트 소스를 고칠 필요가 없다. 빈 배열을 남겨 두어
+// 상태 페이지와 그룹 로직에 특수 분기를 만들지 않는다.
+export const PERMISSION_PATCH_IDS = [];
 export const CONTEXT_PATCH_IDS = [18, 19];
 export const NA_PATCH_IDS = [54, 76, 80];
 
@@ -191,12 +192,16 @@ export function PatchHealth({ state }) {
   const counts = patchGroupCounts(evidence.rows);
   const denom = Math.max(counts.denom, 1);
   const pct = (n) => (n / denom) * 100;
-  const verdict = counts.pending
-    ? t("health.verdict.pending", { n: counts.pending })
-    : t("health.verdict.ok");
+  const legacy = state.legacyPermissions;
+  const verdict = legacy
+    ? t("health.legacy." + legacy.status)
+    : counts.pending
+      ? t("health.verdict.pending", { n: counts.pending })
+      : t("health.verdict.ok");
   return h(
     "div",
     { className: "dshpp-health" },
+    legacy && h("p", { role: "status" }, legacy.message),
     h(
       "div",
       { className: "dshpp-health-top" },
