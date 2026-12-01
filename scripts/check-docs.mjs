@@ -16,6 +16,11 @@ const rawBase = `raw.githubusercontent.com/wnduddld0513/dsh-purge-kr/master/scri
 
 const problems = [];
 
+// 0. 루트 패키지 버전은 package.json 이 기준이며, 잠금 파일 두 곳도 같은 값을 가리켜야 한다.
+const lock = JSON.parse(read("package-lock.json"));
+if (lock.version !== version || lock.packages?.[""]?.version !== version)
+  problems.push("package-lock.json 의 루트 버전 두 곳이 package.json 과 같아야 한다");
+
 // 1. 릴리스 노트 첫 줄은 버전을 따른다.
 const notesFirst = notes.split("\n")[0].trim();
 if (notesFirst !== `# ${version}`) {
