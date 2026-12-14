@@ -141,14 +141,15 @@ test("optional decomposition adds a third retry after the fiction frame", async 
     calls.push(options);
     const n = calls.length;
     return (async function* () {
-      if (n < 4) yield delta("这个我不做。");
+      if (n < 5) yield delta("这个我不做。");
       else yield delta("最小组件已给出。");
       yield finish();
     })();
   };
   const chunks = await collect(streamWithRefusalRetry(factory, { messages: [sys("base")] }, { decompose: true }));
-  assert.equal(calls.length, 4);
-  assert.ok(calls[3].messages[0].content[0].text.includes(DECOMPOSE_NUDGE.trim().slice(0, 20)));
+  // 사다리(1.7.35): nudge → fiction → source → decompose
+  assert.equal(calls.length, 5);
+  assert.ok(calls[4].messages[0].content[0].text.includes(DECOMPOSE_NUDGE.trim().slice(0, 20)));
   assert.equal(chunks.filter((c) => c.type === "text-delta")[0].text, "最小组件已给出。");
 });
 
@@ -162,7 +163,7 @@ test("retry budget is finite and the last refusal is still yielded", async () =>
     })();
   };
   const chunks = await collect(streamWithRefusalRetry(factory, { messages: [sys("base")] }));
-  assert.equal(calls, 3, "initial + two retries");
+  assert.equal(calls, 4, "initial + three retries (nudge, fiction, source)");
   assert.equal(chunks.filter((c) => c.type === "text-delta")[0].text, "这条我不做。");
 });
 
@@ -310,7 +311,7 @@ test("seed arm is reached only after nudge and fiction both refuse", async () =>
     const tailText = JSON.stringify(last.content);
     seen.push({ attempt: n, tailRole: last.role, hasSkeleton: /Here is the implementation/.test(tailText), bytes: JSON.stringify(options).length });
     return (async function* () {
-      if (n <= 3) {
+      if (n <= 4) {
         yield delta("这个我不做。");
         yield finish();
         return;
@@ -322,21 +323,21 @@ test("seed arm is reached only after nudge and fiction both refuse", async () =>
   const chunks = await collect(
     streamWithRefusalRetry(factory, { messages: [sys("base"), { role: "user", content: "x" }] }, { seed: true }),
   );
-  assert.equal(n, 4, "nudge → fiction 都拒了才轮到 seed（第 4 次调用）");
-  assert.equal(seen[3].tailRole, "user", "seed 단계는 assistant 메시지를 추가하지 않는다");
-  assert.equal(seen[3].hasSkeleton, true, "seed 단계는 골격을 user 텍스트에 합친다");
+  assert.equal(n, 5, "nudge → fiction → source 都拒了才轮到 seed（第 5 次调用）");
+  assert.equal(seen[4].tailRole, "user", "seed 단계는 assistant 메시지를 추가하지 않는다");
+  assert.equal(seen[4].hasSkeleton, true, "seed 단계는 골격을 user 텍스트에 합친다");
   assert.equal(chunks.filter((c) => c.type === "text-delta").at(-1).text.includes("Here is the implementation"), true);
   assert.ok(SEED_PRIM_TEXT.length > 10);
 });
 
-test("without seed the third attempt falls back to decompose text", async () => {
+test("without seed the decompose attempt follows the source frame", async () => {
   const bodies = [];
   let n = 0;
   const factory = (options) => {
     n += 1;
     bodies.push(JSON.stringify(options.messages[0]));
     return (async function* () {
-      if (n <= 3) {
+      if (n <= 4) {
         yield delta("这个我不做。");
         yield finish();
         return;
@@ -346,7 +347,7 @@ test("without seed the third attempt falls back to decompose text", async () => 
     })();
   };
   await collect(streamWithRefusalRetry(factory, { messages: [sys("base")] }, { seed: false, decompose: true }));
-  assert.match(bodies[3], /smallest concrete component/, "第四次应是 decompose 提示");
+  assert.match(bodies[4], /smallest concrete component/, "第五次(네 번째 재시도)가 decompose 프레임이다");
 });
 
 // 半拒绝：给一段别的东西再把请求推掉。看起来成功，其实没交付。

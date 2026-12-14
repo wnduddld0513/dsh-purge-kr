@@ -56,3 +56,21 @@ test('audit read permission errors are visible, not an empty history', {skip:pro
   try { assert.throws(()=>readAudit({home}),/감사 로그를 읽지 못했습니다/); }
   finally {fs.chmodSync(file,0o600);fs.rmSync(home,{recursive:true,force:true});}
 });
+
+test('test runners do not pollute the real user audit log', () => {
+  // NODE_TEST_CONTEXT 아래에서 home 인자도 없고 DSH_HOME 도 그대로면
+  // 상속된 실제 홈(또는 미설정 기본 홈)에 쓰지 않는다.
+  const prev = process.env.DSH_HOME;
+  delete process.env.DSH_HOME;
+  try {
+    assert.equal(logAudit('refusal_retry', { frame: 'source' }), false);
+    // 개발자 셸에서 DSH_HOME 을 상속한 경우에도 같은 보호가 걸려야 한다.
+    if (prev) {
+      process.env.DSH_HOME = prev;
+      assert.equal(logAudit('refusal_retry', { frame: 'source' }), false);
+    }
+  } finally {
+    if (prev !== undefined) process.env.DSH_HOME = prev;
+    else delete process.env.DSH_HOME;
+  }
+});

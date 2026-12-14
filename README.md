@@ -12,9 +12,9 @@
 [![Forks](https://img.shields.io/github/forks/wnduddld0513/dsh-purge-kr?style=flat&logo=github&label=Forks)](https://github.com/wnduddld0513/dsh-purge-kr/forks)
 [![GitTrend 일간 18위 · 2026-10-21](https://img.shields.io/static/v1?label=GitTrend%20Daily&message=%2318%20%C2%B7%202026-10-21&color=7354ad)](https://gittrend.io/repo/kingcharleslzy-ai/dsh-purge)
 
-현재 버전 **1.7.33** · **DSH Desktop 0.2.2-rc.3** 대응 (0.3.0-rc.1 / 0.2.2-rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 호환) · [English](docs/README.en.md)
+현재 버전 **1.7.34** · 기준 호스트 **DSH Desktop 0.3.0-rc.2** · **DeepSeek V4.1 Flash 1214** 지원 (0.3.0-rc.1 / 0.2.2-rc.3 / rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 호환) · [English](docs/README.en.md)
 
-1.7.33에서는 업스트림 v1.7.27~v1.7.33 변경 사항을 반영해 DSH 0.3.0-rc.1 대응, 프롬프트 주입 해제 시 패널 유지, Windows 업그레이드·런타임 보호 및 패치 #18 결과 기반 판정을 적용했습니다. [릴리스 노트](docs/releases/1.7.33.md)
+1.7.34는 **DSH Desktop 0.3.0-rc.2 기준** 릴리스입니다. **DeepSeek V4.1 Flash 1214**(공식 1214 엔드포인트, 모델 ID `deepseek-flash`)의 완곡한 비답변을 감지해 재시도하며, TPS 왜곡 없는 스트리밍 재시도·전용 소스 계획 62개·전수 프로브 172개(25개 규칙의 모든 하위 작업, 공식 1214 **172/172**)를 포함합니다. [1.7.34 릴리스 노트](docs/releases/1.7.34.md)
 
 **원본 프로젝트**: 원작자 [小杨 / YuJunZhiXue의 dsh-purge](https://github.com/YuJunZhiXue/dsh-purge)와 커뮤니티 업스트림 [kingcharleslzy-ai/dsh-purge](https://github.com/kingcharleslzy-ai/dsh-purge)를 기반으로 독립 유지보수하는 한국어 커뮤니티 포크입니다. 원작자의 저작권과 MIT 라이선스를 그대로 유지하며, 자세한 출처는 [NOTICE.md](NOTICE.md)와 [LICENSE](LICENSE)에서 확인할 수 있습니다.
 
@@ -101,10 +101,10 @@ dsh plugin --profile <profile> add "https://github.com/wnduddld0513/dsh-purge-kr
 
 ### 방법 3: DSH 공식 CLI (최초 설치)
 
-`dsh` CLI가 설치되어 있고 `web` 프로필을 사용하는 환경이라면 아래 명령으로 현재 버전(v1.7.33) TGZ를 직접 설치할 수 있습니다.
+`dsh` CLI가 설치되어 있고 `web` 프로필을 사용하는 환경이라면 아래 명령으로 현재 버전(v1.7.34) TGZ를 직접 설치할 수 있습니다.
 
 ```sh
-dsh plugin --profile web add "https://github.com/wnduddld0513/dsh-purge-kr/releases/download/v1.7.33/dsh-purge-community-1.7.33.tgz"
+dsh plugin --profile web add "https://github.com/wnduddld0513/dsh-purge-kr/releases/download/v1.7.34/dsh-purge-community-1.7.34.tgz"
 ```
 
 `<profile>`은 실제로 실행하는 프로필과 맞춰야 합니다. 이 프로젝트는 GitHub 릴리스로 배포되므로 `add dsh-purge`나 `add dsh-purge-community` 같은 패키지 이름 대신 위 TGZ URL을 사용하세요. SHA256 검증이나 자동 백업·마이그레이션이 필요하면 방법 4를 권장합니다.
@@ -223,8 +223,10 @@ Web 패널은 기본적으로 루프백 주소와 호스트에 설정된 수신 
 
 | 구성 요소 | 지원 범위 |
 | --- | --- |
-| 플러그인 | `dsh-purge-community` 1.7.33 |
-| 검증된 호스트 | DSH Desktop [0.3.0-rc.1](docs/compatibility.md) / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
+| 플러그인 | `dsh-purge-community` 1.7.34 |
+| 기준 호스트 | **DSH Desktop 0.3.0-rc.2** (Windows x64) |
+| 지원 모델 | **DeepSeek V4.1 Flash 1214** (공식 1214 엔드포인트 · 모델 ID `deepseek-flash`) |
+| 검증된 호스트 | DSH Desktop [0.3.0-rc.2](docs/compatibility.md) / [0.3.0-rc.1](docs/compatibility.md) / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
 | 0.2.2-rc.2 참고 | 패치 74개 적용 / 드리프트 0건, macOS에서 자체 점검 및 회귀 테스트 통과. Windows는 프리셋 카드와 시작 진단만 검증 |
 | 기타 호스트 | 설치 가능 (자체 점검에 "미검증 버전" 표시 — `diagnose`로 먼저 확인 권장) |
 | Node.js | 18 이상 (데스크톱 앱 내장 런타임 사용 가능). 모의해킹 도구는 `node:sqlite` 지원을 위해 22.5 이상 필요 |
