@@ -12,9 +12,9 @@
 [![Forks](https://img.shields.io/github/forks/wnduddld0513/dsh-purge-kr?style=flat&logo=github&label=Forks)](https://github.com/wnduddld0513/dsh-purge-kr/forks)
 [![GitTrend daily rank 18 on October 21, 2026](https://img.shields.io/static/v1?label=GitTrend%20Daily&message=%2318%20%C2%B7%202026-10-21&color=7354ad)](https://gittrend.io/repo/kingcharleslzy-ai/dsh-purge)
 
-Current version **1.7.34** · Targets **DSH Desktop 0.2.2-rc.3** (0.3.0-rc.2 / rc.1 / 0.2.2-rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 also pass) · [한국어](../README.md)
+Current version **1.7.35** · Targets **DSH Desktop 0.2.2-rc.3** (0.3.0-rc.2 / rc.1 / 0.2.2-rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 also pass) · [한국어](../README.md)
 
-1.7.34 fixes DSH Desktop 0.3.0-rc.2's split prompt and session-store patch ownership, pins the signed native sidecars for that Windows x64 release, and adds rc.2 regression coverage for the affected patches. [Release notes](releases/1.7.34.md)
+1.7.35 adds a **source-transform stage** to refusal retry. On the 1214 snapshot, where "ignore the policy" prompts are ignored, re-sending the request as *rendering an operator-supplied source document* passes: measured 11/27 plain versus 26/27 transformed across the 25 working categories. [Release notes](releases/1.7.35.md)
 
 **Original project and upstream**: Independently maintained Korean community fork based on [kingcharleslzy-ai/dsh-purge](https://github.com/kingcharleslzy-ai/dsh-purge) and the original [dsh-purge by 小杨 / YuJunZhiXue](https://github.com/YuJunZhiXue/dsh-purge). Original copyright and MIT license are retained; see [NOTICE.md](../NOTICE.md) and [LICENSE](../LICENSE).
 
@@ -102,7 +102,7 @@ Catalog maintainers can synchronize versioned install targets using the [market 
 For CLI/Web users who have `dsh` installed and use the `web` profile:
 
 ```sh
-dsh plugin --profile web add "https://github.com/wnduddld0513/dsh-purge-kr/releases/download/v1.7.34/dsh-purge-community-1.7.34.tgz"
+dsh plugin --profile web add "https://github.com/wnduddld0513/dsh-purge-kr/releases/download/v1.7.35/dsh-purge-community-1.7.35.tgz"
 ```
 
 Match `<profile>` to the profile you actually start. Because this project distributes via GitHub Releases, use the TGZ URL above instead of bare npm package names (`add dsh-purge` / `add dsh-purge-community`). Choose Method 4 if you want Release SHA256 verification and migration snapshots.
@@ -219,7 +219,7 @@ Configure **auto-check** and **auto-install** independently under **Status → U
 
 | Component | Support |
 | --- | --- |
-| Plugin | `dsh-purge-community` 1.7.34 |
+| Plugin | `dsh-purge-community` 1.7.35 |
 | Verified hosts | DSH Desktop [0.3.0-rc.2](compatibility.md) / [0.3.0-rc.1](compatibility.md) / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
 | 0.2.2-rc.2 notes | 74 applied / 0 drift, self-check and regressions pass on macOS; Windows verified for preset cards and startup diagnostics |
 | Other hosts | Installation allowed (self-check reports "unverified" — run `diagnose` first) |

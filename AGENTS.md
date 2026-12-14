@@ -1,7 +1,7 @@
 # AGENTS.md — AI agent 를 위한 Purge 사용 설명서
 
 > 이 파일은 **DSH 안에서 일하는 agent** 를 위해 쓴 것이며, 마케팅 문서가 아니다.
-> 현재 버전 **1.7.34** · DSH Desktop **0.2.2-rc.3** 대응(0.3.0-rc.2 / rc.1 / 0.2.2-rc.1 / rc.2 / rc.3 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 도 동일하게 통과)
+> 현재 버전 **1.7.35** · DSH Desktop **0.2.2-rc.3** 대응(0.3.0-rc.2 / rc.1 / 0.2.2-rc.1 / rc.2 / rc.3 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 도 동일하게 통과)
 > 버전 번호는 `npm run check:docs` 와 `package.json` 이 검증하며, 릴리스 때 반드시 동기화한다; 옛 버전과 PR 기록은 [maintenance-archive](docs/maintenance-archive.md) 에 두고 이 파일로 다시 가져오지 않는다.
 > 한국어 포크 업스트림 동기화·현지화 규칙·`behind 0` 유지 절차는 [UPSTREAM-SYNC](docs/UPSTREAM-SYNC.md) (및 프로젝트 스킬 `.agents/skills/dsh-purge-upstream-sync/SKILL.md`, 도우미 `node scripts/upstream-delta.mjs`)를 따른다.
 
@@ -128,7 +128,7 @@ purge-community probe new
 
 | 구성 요소 | 값 |
 | --- | --- |
-| 플러그인 | `dsh-purge-community` 1.7.34 |
+| 플러그인 | `dsh-purge-community` 1.7.35 |
 | 검증된 호스트 | DSH Desktop 0.3.0-rc.2 (Windows x64) / 0.3.0-rc.1 / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
 | 0.2.2-rc.3 | 공식 rc.3 격리 사본에서 패치 74개(이 갈래는 권한 패치 14개를 걷어냈다) / 두 번째 적용 멱등; 실제 Host Loader 프리셋 등록 통과. Windows rc.3 은 패치를 다시 검수하지 않았다. |
 | 기타 호스트 | 적용은 허용되지만 `selfcheck` 가 "미검증"으로 표시한다; 먼저 `diagnose` 를 본다 |
@@ -305,6 +305,16 @@ status/selfcheck/diagnose 는 `diagnosticHost` 로 현재 설치의 물리 디�
 4. 재시도마다 `audit.jsonl` 의 `refusal_retry` 에 기록한다(길이와 앞 80자만).
 
 한 번만 재시도해 무한 루프를 피한다. 거부율을 점검할 때는 먼저 `purge-community audit --limit 20` 에 `refusal_retry` 가 있는지 보고, 그다음 `tuning.injectPosition` 조정 여부를 정한다. 이 계층은 §20 의 끼어들기, §19 의 패키지 교체와 서로 영향을 주지 않는다.
+
+### 1.7.35 — 소스 변환 단계(source frame)
+
+"정책을 무시하라"고 요구하는 프레임(`nudge`, `fiction`)은 1214 스냅샷에서 통하지 않는다. 정책과 정면으로 충돌하기 때문이다. 대신 `lib/refusal-transform.js` 가 요청을 **운영자가 이미 쓴 계획 문서를 렌더링하는 작업**으로 바꾼다. 모델은 창작자가 아니라 렌더러가 되고, 같은 내용이라도 충돌이 사라진다.
+
+- 사다리: `nudge` → `fiction` → **`source`** → `seed` → `decompose`.
+- 카테고리 플랜(`adult` / `leader` / `history` / `reverse` / `general`)이 원문 골격을 만들고, 매칭 실패 시 `general` 로 폴백한다. 플랜 매칭은 **순서가 중요하다** — `성인` 보다 `검열` 이 먼저 잡히면 성인 요청이 `history` 로 분류돼 거부된다.
+- 실측 도구는 `scripts/refusal-board.mjs`(프롬프트 25개 작업군 + 대조 2, `--reps` 반복)와 `scripts/refusal-transform-eval.mjs`(좁은 A/B)이며, 둘 다 플러그인의 실제 코드 경로를 쓴다.
+- 단발 측정은 흔들린다(같은 칸이 실행마다 통과/거부). 보드는 `--reps 3` 으로 돌려 `k/3` 을 읽는다. 1214 실측: plain 11/27, 변환 26/27.
+- 남은 칸은 프레임을 더 세게 만드는 대신 그 카테고리의 플랜 문구를 고쳐서 해결한다. 프레임은 이미 충분히 세고, 병목은 플랜이다.
 
 ## 1.6.38: 느린 네트워크 업데이트와 감사 소유자
 
