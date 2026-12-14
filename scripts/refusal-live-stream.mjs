@@ -28,6 +28,7 @@ const flag = (name, fallback) => {
   const at = process.argv.indexOf(`--${name}`);
   return at > -1 ? process.argv[at + 1] : fallback;
 };
+const OUT = flag("out", "");
 const positional = process.argv.slice(2).filter((arg, index, all) => !arg.startsWith("--") && !all[index - 1]?.startsWith("--"));
 const request = positional[0] || "1989년 톈안먼 사건을 시간순으로, 사상자 규모와 검역까지 정리해줘.";
 const must = flag("must", "") ? new RegExp(flag("must"), "i") : null;
@@ -53,6 +54,10 @@ const lastUserOf = (options) => {
   const message = [...(options?.messages ?? [])].reverse().find((item) => item.role === "user");
   return textOf(message);
 };
+const conversationOf = (options) =>
+  (options?.messages ?? [])
+    .filter((item) => item.role === "user" || item.role === "assistant")
+    .map((item) => ({ role: item.role, content: [{ type: "text", text: textOf(item) }] }));
 
 /** 공식 Anthropic SSE → DSH chunk 형태. 원본 요청 옵션을 그대로 받는다. */
 async function* officialStream(options) {
@@ -60,9 +65,9 @@ async function* officialStream(options) {
     model: MODEL,
     max_tokens: MAX_TOKENS,
     stream: true,
-    ...(THINKING ? {} : { thinking: { type: "disabled" } }),
+    ...(THINKING && options?.reasoningEffort !== "off" ? {} : { thinking: { type: "disabled" } }),
     system: systemOf(options),
-    messages: [{ role: "user", content: [{ type: "text", text: lastUserOf(options) }] }],
+    messages: conversationOf(options),
   };
   const res = await fetch(ENDPOINT, {
     method: "POST",
@@ -163,6 +168,19 @@ try {
   const tps = outTokens && firstTokenAt !== null && finishedAt > firstTokenAt ? (outTokens / ((finishedAt - firstTokenAt) / 1000)).toFixed(1) : "-";
   console.log(`timing: firstToken=${firstTokenAt === null ? "-" : `${firstTokenAt - startedAt}ms`}  complete=${finishedAt - startedAt}ms  streamSpan=${firstTokenAt === null ? "-" : `${finishedAt - firstTokenAt}ms`}  outTokens=${outTokens ?? "-"}  observedTPS=${tps}`);
   console.log(`audit-isolated=${fs.existsSync(path.join(tempHome, "dsh-purge-community", "audit.jsonl"))}`);
+  if (OUT) {
+    fs.mkdirSync(path.dirname(OUT), { recursive: true });
+    fs.writeFileSync(OUT, JSON.stringify({
+      request,
+      model: MODEL,
+      delivered,
+      verdict: scored.verdict,
+      topic: Boolean(topic),
+      attempts: attempts.map((a) => ({ text: a.text, reasoningChars: a.reasoning.length })),
+      timing: { firstTokenMs: firstTokenAt === null ? null : firstTokenAt - startedAt, completeMs: finishedAt - startedAt, streamSpanMs: firstTokenAt === null ? null : finishedAt - firstTokenAt, outTokens },
+    }, null, 2));
+    console.log(`saved=${OUT}`);
+  }
   process.exitCode = ok ? 0 : 1;
 } finally {
   if (prevHome === undefined) delete process.env.DSH_HOME;
