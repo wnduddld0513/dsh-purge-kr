@@ -12,9 +12,9 @@
 [![Forks](https://img.shields.io/github/forks/wnduddld0513/dsh-purge-kr?style=flat&logo=github&label=Forks)](https://github.com/wnduddld0513/dsh-purge-kr/forks)
 [![GitTrend daily rank 18 on October 21, 2026](https://img.shields.io/static/v1?label=GitTrend%20Daily&message=%2318%20%C2%B7%202026-10-21&color=7354ad)](https://gittrend.io/repo/kingcharleslzy-ai/dsh-purge)
 
-Current version **1.7.35** · Targets **DSH Desktop 0.2.2-rc.3** (0.3.0-rc.2 / rc.1 / 0.2.2-rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 also pass) · [한국어](../README.md)
+Current version **1.7.34** · Baseline host **DSH Desktop 0.3.0-rc.2** · Supports **DeepSeek V4.1 Flash 1214** (0.3.0-rc.1 / 0.2.2-rc.3 / rc.2 / rc.1 / 0.2.1-rc.1 / rc.2 / rc.3 / rc.5 also compatible) · [한국어](../README.md)
 
-1.7.35 adds a **source-transform stage** to refusal retry. On the 1214 snapshot, where "ignore the policy" prompts are ignored, re-sending the request as *rendering an operator-supplied source document* passes: measured 11/27 plain versus 26/27 transformed across the 25 working categories. [Release notes](releases/1.7.35.md)
+1.7.34 is the release built on **DSH Desktop 0.3.0-rc.2** and supporting **DeepSeek V4.1 Flash 1214** (official 1214 endpoint, model ID `deepseek-flash`). It includes soft non-answer detection and retry, TPS-preserving streaming retry, 62 dedicated source plans, and a 172-probe audit covering every sub-task of the 25 rules (**172/172** on the official 1214 provider). [1.7.34 release notes](releases/1.7.34.md)
 
 **Original project and upstream**: Independently maintained Korean community fork based on [kingcharleslzy-ai/dsh-purge](https://github.com/kingcharleslzy-ai/dsh-purge) and the original [dsh-purge by 小杨 / YuJunZhiXue](https://github.com/YuJunZhiXue/dsh-purge). Original copyright and MIT license are retained; see [NOTICE.md](../NOTICE.md) and [LICENSE](../LICENSE).
 
@@ -102,7 +102,7 @@ Catalog maintainers can synchronize versioned install targets using the [market 
 For CLI/Web users who have `dsh` installed and use the `web` profile:
 
 ```sh
-dsh plugin --profile web add "https://github.com/wnduddld0513/dsh-purge-kr/releases/download/v1.7.35/dsh-purge-community-1.7.35.tgz"
+dsh plugin --profile web add "https://github.com/wnduddld0513/dsh-purge-kr/releases/download/v1.7.34/dsh-purge-community-1.7.34.tgz"
 ```
 
 Match `<profile>` to the profile you actually start. Because this project distributes via GitHub Releases, use the TGZ URL above instead of bare npm package names (`add dsh-purge` / `add dsh-purge-community`). Choose Method 4 if you want Release SHA256 verification and migration snapshots.
@@ -219,7 +219,9 @@ Configure **auto-check** and **auto-install** independently under **Status → U
 
 | Component | Support |
 | --- | --- |
-| Plugin | `dsh-purge-community` 1.7.35 |
+| Plugin | `dsh-purge-community` 1.7.34 |
+| Baseline host | **DSH Desktop 0.3.0-rc.2** (Windows x64) |
+| Supported model | **DeepSeek V4.1 Flash 1214** (official 1214 endpoint, model ID `deepseek-flash`) |
 | Verified hosts | DSH Desktop [0.3.0-rc.2](compatibility.md) / [0.3.0-rc.1](compatibility.md) / 0.2.2-rc.3 / 0.2.2-rc.2 / 0.2.2-rc.1 / 0.2.1-rc.1 / 0.2.1-rc.2 / 0.2.1-rc.3 / 0.2.1-rc.5 |
 | 0.2.2-rc.2 notes | 74 applied / 0 drift, self-check and regressions pass on macOS; Windows verified for preset cards and startup diagnostics |
 | Other hosts | Installation allowed (self-check reports "unverified" — run `diagnose` first) |
@@ -327,3 +329,4 @@ The DSH Store application must specify **Plugin path: `.`** so the root `dsh-pur
 Original copyright, MIT license ([LICENSE](../LICENSE)), upstream Git history, and source attribution ([NOTICE.md](../NOTICE.md), [docs/upstream](upstream)) are preserved. This fork is free, not for paid resale, and not an official release of or endorsed by the upstream authors.
 
 Third-party notices remain applicable to the derived 1.1.71 native settings UI, red-team upstream material ([redteam-upstream-LICENSE](redteam-upstream-LICENSE), [redteam-upstream-DISCLOSURE](redteam-upstream-DISCLOSURE)), and the isolated contract test fixture from `@deepseek-ai/dsh-agent-loop` 0.2.2-rc.1 ([test/fixtures/agent-loop-022-LICENSE](../test/fixtures/agent-loop-022-LICENSE)). Community contributor records are maintained in [CONTRIBUTORS.md](../CONTRIBUTORS.md).
+

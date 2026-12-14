@@ -152,13 +152,23 @@ if (LEGACY[op]) {
       } else {
         result = { ok: true, refusalDecompose: readTuning(home).refusalDecompose !== false, hint: "purge-community retry decompose on|off" };
       }
+    } else if (sub === "component") {
+      const mode = (argument2 || "status").toLowerCase();
+      if (mode === "on" || mode === "off") {
+        const next = writeTuning({ refusalComponent: mode === "on" });
+        result = { ok: true, refusalComponent: next.refusalComponent, restart_required: false, effective: "next-turn" };
+      } else {
+        result = { ok: true, refusalComponent: readTuning(home).refusalComponent !== false, hint: "purge-community retry component on|off" };
+      }
     } else {
       const tuning = readTuning(home);
       result = {
         ok: true,
         refusalRetry: tuning.refusalRetry === true,
         refusalDecompose: tuning.refusalDecompose !== false,
-        hint: "purge-community retry on|off | retry decompose on|off",
+        refusalSeed: tuning.refusalSeed !== false,
+        refusalComponent: tuning.refusalComponent !== false,
+        hint: "purge-community retry on|off | retry decompose|component on|off",
       };
     }
   } else if (op === "rewind") {

@@ -9,9 +9,11 @@
 
 | 항목 | 값 |
 | --- | --- |
-| 플러그인 버전 | `dsh-purge-community` 1.7.35 |
+| 플러그인 버전 | `dsh-purge-community` 1.7.34 |
 | 선언 범위 | `dsh.compatibility.dsh = ">=0.2.1-rc.1 <0.3.0"` |
 | 지원 프로필 | `desktop`, `web` |
+| 기준 호스트 | **DSH Desktop 0.3.0-rc.2** (Windows x64) |
+| 지원 모델 | **DeepSeek V4.1 Flash 1214** (공식 1214 엔드포인트 · 모델 ID `deepseek-flash`) |
 | 버전별 상태 필드 | `dsh.compatibility.dshReleases` |
 
 | 호스트 버전 | 상태 | 비고 |
