@@ -19,6 +19,7 @@ const manifest=JSON.parse(fs.readFileSync(path.join(profile,'package.json')));
 if(Object.keys(manifest.dependencies||{}).length || fs.existsSync(root)) throw Error('Use a new empty isolated profile, never an existing user installation');
 process.env.DSH_HOME=home;process.env.DSH_PROFILE=name;process.env.PURGE_PROFILE_DIR=profile;
 const a=await validateArchive(baseline),b=await validateArchive(candidate);
+assert.notEqual(a.version,b.version,'baseline and candidate archives must have different package versions');
 const m=new Maintenance({home,profile,root,aiBase:host});
 let nested='',packageRoot='';
 if(host) {
