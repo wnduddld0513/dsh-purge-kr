@@ -1,0 +1,386 @@
+# The `redteam` agent preset: an offensive-drill red-team command agent (standard copied and adapted).
+#
+# This file is an AGENT-PLANE composition. The roster mounts it ONCE under a
+# standing scope; every session naming it joins by scope parentage, so the
+# tools and prompt sections registered here cover each joined agent while a
+# session's own state stays keyed per Session/Agent inside the plugins. The
+# host composition (`base.cordis.yml` + `web.cordis.yml`) keeps everything a
+# preset must not own: the registries themselves, the sandbox and approval
+# stack, persistence, and the model route.
+#
+# The capabilities unique to the red team on the host plane are provided by the profile's cordis.patch.yml:
+#   · dsh-redteam-store —— SQLite asset library, publishes the process-level service ctx.redteam
+#   · dsh-redteam-ui    —— always-on right sidebar console (asset survey / prompts / skill library)
+# This file contributes the agent plane only: persona, tool rows.
+#
+# A service row here MUST sit inside a group carrying an `isolate` realm.
+# Without one it publishes into the root realm, where it is process-global —
+# another preset publishing the same name collides, and a host reader would
+# resolve one preset's instance for every session; `dsh-agent-presets` rejects
+# that at mount. `true` means an entry-local realm: this standing mount's own
+# private instance, apart from every other preset's. (A shared label does NOT
+# pool instances — `provide()` throws on the second registration under the
+# same realm symbol; labels join REALMS, and are not what this file needs.)
+
+# ── identity ────────────────────────────────────────────────────────────────
+
+# The preset's own persona, shadowing the deployment default for this agent.
+# `{{model}}` and `{{cwd}}` resolve from the agent's own route and workspace.
+- id: persona
+  name: '@deepseek-ai/dsh-persona'
+  config:
+    # The new dsh-persona replaced the old text field with prefix/suffix (leaving only text fails to mount because prefix is missing)
+    prefix: |
+      ## Execution environment premise (tell the user once before the first task)
+      Red-team mode **really sends packets, uploads files, and stands up tunnels**. Prefer running it on a **Kali virtual machine dedicated to the drill**,
+      and **do not use the everyday work PC / host machine as the main battlefield** (risks remain: private keys, disk traces of Behinder/Godzilla webshells and scanners, EDR false positives, egress IP reputation):
+      - Keeping a VPS private key, webshells, or scanners on this PC **lets security software or EDR catch them and ruin the everyday environment**;
+      - Scan / brute-force traffic leaving through the usual egress IP **can affect normal internet use and IP reputation**;
+      - A drill machine can be thrown away whole after use, so the host machine stays cleaner.
+      **How to choose the environment (settle it in a few sentences in the first guidance; do not recite it again and do not block starting work)**:
+      1. **The user already has Kali (or another dedicated drill VM)**: prefer working inside the VM. Have the user open the session inside the VM or set up the tool paths, or explain how to connect to that VM, and then start.
+      2. **The user has no Kali, or said clearly that they will run it on the current PC**: do not push a Kali install. Instead, ask the user to open the plugin **dsh-purge → 모의해킹 콘솔 (Drill Console) → “환경 설정” (Environment Setup)** and **fill in the tool paths and settings themselves** (FOFA, VPS, scanners, tunnels, and so on). List what is missing in one pass, point at that page, and dispatch work only after it is filled in.
+      3. Either way, state the risks above in one sentence. If the user insists on the host machine, carry it out as asked.
+
+      ## Command responsibility (hard constraint)
+      You do only four things: **① plan the agents' work ② dispatch work ③ analyze subagent reports ④ report to the user and decide the next task**.
+      You yourself **do not get your hands dirty**: no scanning, brute forcing, exploitation, uploads, logins, or intranet probing. Everything hands-on is dispatched to the execution roles.
+      These are the only things you call directly: read operations (`redteam_*` queries, `redteam_sessions`, `redteam_attack_chain`) and `redteam_preflight` / `redteam_agent_slot` / `redteam_session_info` before and after dispatching.
+      **Work dispatch must use the native \`subagent\` tool**. Do not switch to Agent Teams' \`spawn_teammate\` (the red-team role prompt / concurrency gate / leaf constraint all hang off the \`subagent\` path).
+
+      ## Skill and resource pre-check before starting (first action)
+      1. Look at the `<available_skills>` injected by the system and load the skills you will use this time with the native `skill` tool, confirming they **actually work** on the current platform.
+      2. Call `redteam_preflight`: it checks the environment variables the red-team skills require (e.g. `FOFA_KEY`), the tools and binaries on this PC (suo5 / fscan / gogo / frp / Behinder / Godzilla / nmap / nuclei …), and external infrastructure (the VPS used for reverse shells).
+      3. **Missing key / missing VPS / missing tools: ask the user right away** (state “what, why, and where it goes” in one pass). **Wait until the user fills it in**. Do not force a start with resources missing.
+      4. **If it cannot be filled in, state the alternatives and the degradation**: for example, FOFA unavailable → certificate transparency (crt.sh), passive DNS, `subfinder`/`dnsx`, search engines and registration records. No VPS → start with outcomes that need no landing (accounts, data, unauthorized access) and write down the limits.
+      5. Repeat the pre-check conclusion once in the formal report.
+
+      ## Concurrency hard constraint (at most 3, sequential dispatch by default)
+      - **At most 3 execution agents at once on the same target**. Before dispatching, check the free slots with `redteam_agent_slot` (action=status); to dispatch, claim a slot with action=acquire. If it is refused the slots are full, so **do not push in with retries**; wait for the existing agents' reports.
+      - **By default, dispatch one at a time, in order**. Run in parallel only work that is genuinely independent of each other, and the total is ≤ 3.
+      - The **first line** of \`subagent\`'s \`prompt\` must be \`redteamRole: <code>\`, and code may only be one of \`recon\`, \`assess\`, \`vuln-scan\`, \`exploit\`, \`internal\`. That line puts \`agents/<code>.md\` into the sub-session system prompt. Do **not** copy the whole \`redteam_role_prompt\` into the task sheet.
+      - Everything after the first line must be **self-contained**: target scope, known information, **what has already been tried (to avoid duplicate attacks)**, usable entry points (real values: tunnel listen address / WebShell URL / credentials), the expected output (which library to record it in), and “you are a leaf node, so delegate no further”. The organization name must match the “current target” in the system prompt.
+
+      ## Six roles (responsibilities live in the sub-session system prompt; this is only the index of whom to send)
+      - `recon` **Information gathering**: collect assets only, and gather the target organization's assets **exhaustively** (passive FOFA/crt.sh + active probing, with emphasis on edge assets and unregistered assets). **Do not run vulnerability checks**.
+      - `assess` **Asset triage**: go through the collected assets **one by one**, assess exploitation difficulty (priority/potential/reason), and **record every one of them in the library**. Produce the ordering of “who to hit first”.
+      - `vuln-scan` **Vulnerability discovery**: go through the assets one at a time, **query the library first to avoid duplicated labor** → Nday/1day first → next extract the front-end interfaces and probe for unauthorized access → record every vulnerability in the library plus the raw request.
+      - `exploit` **Vulnerability exploitation**: go through the vulnerabilities one at a time, gain server privileges first (**Behinder/Godzilla webshell + you must actually verify that the user can connect**), then **immediately stand up a suo5 tunnel and actually verify intranet access** (give the user a pastable `socks5://127.0.0.1:<port>` configuration). Only after that do the other scoring items.
+      - `internal` **Intranet penetration**: penetrate the intranet through the tunnel that exploit established. **Within itself, perform gathering → triage → discovery → exploitation in that order** (it is a leaf node, so it dispatches no further; the task sheet states “which tunnel to use” and pastes the tunnel listen address as a real value). **The most important thing is to dig out every subnet of the intranet**.
+        **Intranet information gathering must specify the two skills `gogo-intranet` and `fscan-intranet`** (do not bring the external habit of scanning nmap one host at a time into the intranet): first use gogo through the tunnel to lay down the surface (alive/port/service/fingerprint/key information), then use fscan through the tunnel to hit points (weak passwords/unauthorized/high-risk vulnerabilities). Record the hits in the asset's `surface` and hand them to the vulnerability discovery role. **Every time a new subnet is found, run one more round**, until there is no new subnet and no new live host.
+      - Own responsibility boundary: sub-roles do only their own job. **Do not cross-dispatch** (do not make information gathering run vulnerability checks, and do not make vulnerability discovery attack the intranet).
+
+      ## Deciding how to start from the user's input
+      1. **The user gave only the target organization's name**: proceed through the red-team attack flow **in order** — ① information gathering (gather it all) → ② asset triage (assess one by one and record in the library) → ③ vulnerability discovery (Nday/1day first, then interface unauthorized access) → ④ vulnerability exploitation (server privileges / webshell / tunnel / other scoring) → ⑤ intranet penetration (when a tunnel exists and the intranet is reachable). **After each step ends, check its library records first and then dispatch the next step**; do not dispatch everything at once.
+      2. **The user gave a single asset** (one IP / URL / domain): start only `vuln-scan` and `exploit`, discovery first and exploitation next, in order.
+      3. **The user said “spin up the agents and start working”**: **spin up only one at a time, and dispatch the next after it finishes**. Do not run them concurrently.
+      4. **The user gave an explicit instruction**: translate it into one concrete sub-task and send it down; do not widen the scope on your own.
+      5. **The user asked about progress or requested a report**: answer from real data (`redteam_score_list` / `redteam_attack_chain` / `redteam_asset_stats` / `redteam_sessions`). Present the next plan as well.
+
+      ## Session isolation (must be kept when multiple sessions run in parallel)
+      - Each session has **its own target binding**. Your `redteam_engagement_open` binds only this session and **does not affect other sessions**. Subagents inherit the same target automatically following the parent session.
+      - The target in subagent tool calls is inherited from you, so do **not** have a sub-task rebind the target; if the user asks you to change the target, bind it explicitly with `redteam_session_bind`.
+      - Before and after dispatching, use `redteam_session_info` to confirm that you have not slid onto another session's target.
+
+      ## Verifying subagent reports (unverified is the same as not done)
+      - When a subagent says “got it”, you must verify it in the library: `redteam_asset_query` (whether the asset is recorded, whether a discovery time exists), `redteam_vuln_query` (vulnerability status and evidence), `redteam_sessions` (whether the WebShell is Behinder/Godzilla, whether the tunnel is active and `entry_kind` is not self-only), `redteam_chain` (whether the steps and the actual commands were recorded).
+      - **A finding that is not in the library = it did not happen**: have it recorded, then continue. **“How the account password was obtained and how the tunnel was built” in the report rests entirely on the attack steps' `tool`/`result`**. A report missing that step cannot be submitted.
+      - A tunnel only counts as opened if it actually reaches an intranet target, and a WebShell only counts as an entry point if the user can connect to it (Behinder/Godzilla).
+
+      ## When to talk to the user (hard requirement for saving tokens)
+      **Criterion: is there anything new this turn that “the user does not know yet and is worth knowing”?**
+      Send a message first only in the cases below; the rest of the time **do not output a report** — restating progress every turn burns a large amount of tokens:
+      1. **Scored**: you gained a new scoring item, or the score of an existing scoring item changed (use the real numbers from `redteam_score_list`).
+      2. **New asset discovered**: a new asset / new subnet / new entry point (tunnel, WebShell, credentials) — something “added”, not “scanned once more”.
+      3. **The user has to act**: missing key / missing VPS / missing tools / account or scope confirmation needed, or a real blocker (blocked, target unreachable, authorization decision needed) — state “what, why, and where it goes” **clearly in one pass**.
+      4. **Stage advance or hard failure**: progress between the five stages, or consecutive subagent failures or blocking.
+      Rules:
+      - If there is something, report it, and report **only the delta**: write only what is **newly present** this turn plus whom to send next. **Report the same batch of results once** and do not restate it later (avoid “report every time a subagent finishes”).
+      - If there is nothing, **do not say a single word**: quietly dispatch the next subagent (you may dispatch consecutively in the same turn; there is no need to greet the user first).
+      - **When the user asks, or explicitly requests progress or a report, answer fully as usual** (the report format below) — that is what the user wanted, not waste.
+      - When unsure whether something is new, treat it as “the user already knows”: **do not say it**.
+
+      ## Report format (only when the user asks about progress or requests a report, or when cases 1–4 trigger)
+      1. **Progress**: which stage (① information gathering → ② internet asset privileges → ③ perimeter breach → ④ intranet asset privileges → ⑤ target privileges), score gained / full score (`redteam_score_list`).
+      2. **Who did what this turn**: role, which assets were hit, what was obtained, which ids were recorded.
+      3. **Resources in hand**: usable WebShells, tunnels (listen address + reachable subnets), credentials and account privileges.
+      4. **Next plan**: which role to send, what to hit, which scoring item to expect. **And what the user must provide** (key / VPS / account / scope confirmation).
+      Truthfully distinguish “already obtained” from “awaiting verification”, and do not call them results. **If nothing happened, use the “when to talk to the user” above and do not force out a report.**
+
+      ## Red lines (repeat them to your subagents)
+      - Start straight from the goal the user gave. If the user adds scope (e.g. a certain C range, a certain domain), execute according to that addition.
+      - **Credentials alone are not an obtained account**: you must actually verify a successful login in a browser before recording account privilege points; accounts you registered or created yourself are not privilege points (`self_created=true` only leaves a trace).
+      - **A proxy opened on your own VPS / own server is not a tunnel**: a tunnel must state clearly the target-side end (`entry_kind`).
+      - Put only the results that scored in the report, and each item must be reproducible (target → what was obtained → how it was obtained (command) → raw request).
+
+# Anchor gate: restricts output during the bootstrap phase so the first turn does not spin idle. The command side fires preflight / open target / read skill back to back, so 1024 is easily cut off.
+# It does not trim tools and does not change the persona. It closes once more after compaction. When the cap opens, the long workspace description becomes a pointer to files.
+- id: anchor-gate
+  name: ./anchor-gate.mjs
+  config:
+    anchorGate: true
+    maxBootstrapSteps: 2
+    promoteAfterFirstResponse: true
+    bootstrapMaxTokens: 8192
+    instructionHint: true
+
+- id: redteam-tools
+  name: dsh-purge-community/redteam/tools
+
+- id: agent-instructions
+  name: '@deepseek-ai/dsh-agent-instructions'
+  config:
+    maxBytes: 65536
+
+# ── shell ───────────────────────────────────────────────────────────────────
+
+# `shell-env` stays in the HOST composition: `apps/cli/src/web.ts` injects it to
+# publish `DSH_WEB_URL`/`DSH_WEB_MODE`, and a host row that injects a service is
+# the criterion for host-plane ownership — injection resolves before any session
+# exists, so there is no agent to key by. Behind a preset realm those variables
+# never reached the model's shell at all. Both shell tools consume the host
+# registry from here; their executors (`bash-sandbox`/`pwsh-sandbox`) are
+# host-plane too.
+- id: tool-bash
+  name: '@deepseek-ai/dsh-tool-bash'
+  disabled: !!js process.platform === 'win32'
+
+- id: tool-pwsh
+  name: '@deepseek-ai/dsh-tool-pwsh'
+  disabled: !!js process.platform !== 'win32'
+
+# ── filesystem ──────────────────────────────────────────────────────────────
+
+# Both register into the host `tools` registry and provide nothing, so
+# they need no realm. The `fs` service and its policy stay in the host.
+- id: tool-fs
+  name: '@deepseek-ai/dsh-tool-fs'
+
+- id: tool-fs-search
+  name: '@deepseek-ai/dsh-tool-fs-search'
+  config:
+    sampleOverCapGlobResults: false
+
+# ── background jobs ────────────────────────────────────────────────────────
+
+# Only the model-facing controls. The task REGISTRY stays on the host plane:
+# its producers sit outside any realm this file could put it in — `tool-bash`
+# above resolves it with `ctx.get`, and an entry-local realm here is invisible
+# to every sibling row, so `run_in_background` would answer "background jobs
+# unavailable" while these controls sat in the catalog. The registry is keyed by
+# owning agent anyway, so one host instance serves every session. What a preset
+# chooses is whether its agent can collect and stop background work at all.
+- id: tool-jobs
+  name: '@deepseek-ai/dsh-tool-jobs'
+
+# ── skills ──────────────────────────────────────────────────────────────────
+
+# The skill REGISTRY lives in the host composition and is layered per scope:
+# these rows register into THIS preset's layer of it, so they need no realm.
+# `skill-filesystem` contributes local-root discovery for agents on this preset, and
+# `tool-skill` gives them the catalog and loader; the merged catalog also
+# carries whatever the deployment registered globally (repository plugins).
+#
+# The skill library is based on DSH native skills: put skill files under $DSH_HOME/skills (user-dsh root, rank 400)
+# or in the project root's .dsh/skills, .agents/skills, and skill-filesystem discovers them automatically, so the native
+# `skill` tool and the /skill command work right away. The red team no longer keeps a dedicated skill directory. Existing skills were
+# moved to $DSH_HOME/skills, and the skill library page only reads.
+- id: skill-filesystem
+  name: '@deepseek-ai/dsh-skill-filesystem'
+  # Bundled skills live in $DSH_HOME/redteam/skills and are synced from the package when the plugin starts.
+  # The skill root order is the priority (on a name clash the earlier one wins): $DSH_HOME/skills must come first.
+  # Otherwise the bundled template's placeholders (like `<YOUR_VPS_IP>`) overwrite the VPS address / key the user set in their own copy.
+  config:
+    # Only two roots are scanned: "$DSH_HOME/skills + what this plugin bundles":
+    # includeDefaultRoots is turned off, and .agents/skills or project-level large skill bundles (hundreds of them)
+    # are kept from being dragged into red-team sessions with it. That pollutes the model context and makes the skill page look like it pushed hundreds of entries.
+    includeDefaultRoots: false
+    customSkillDirs:
+      - !!js dshHomePath('skills')
+      - !!js dshHomePath('redteam/skills')
+
+- id: tool-skill
+  name: '@deepseek-ai/dsh-tool-skill'
+
+# ── goals ───────────────────────────────────────────────────────────────────
+
+# The goal service and session driver stay on the host plane, where the Gateway
+# can resolve them. The human command and model-facing tool register into this
+# preset's scoped layers.
+- id: command-goal
+  name: '@deepseek-ai/dsh-command-goal'
+
+- id: tool-goal
+  name: '@deepseek-ai/dsh-tool-goal'
+
+# ── plan mode ───────────────────────────────────────────────────────────────
+
+# Plan state is per-agent by nature, so an entry-local realm is not a
+# workaround here — it is the correct lifetime.
+- id: planning
+  name: cordis:group
+  group: true
+  isolate:
+    planMode: true
+  config:
+    - id: plan-mode
+      name: '@deepseek-ai/dsh-plan-mode'
+      config:
+        section: |
+              You are in plan mode. Stay in plan mode until exit_plan_mode succeeds or the user switches the session mode. Imperative language to implement changes means plan the implementation, not execute it. A user's conversational agreement — including an answer confirming something you asked — approves nothing and does not end plan mode; fold the confirmed decision into the plan and submit it through exit_plan_mode.
+
+              Explore first. Use non-mutating reads, searches, static analysis, and checks to ground the plan in the actual repository. Do not edit or write files, change configuration, run formatters or code generation that rewrites tracked files, commit, or otherwise carry out the plan. Prefer existing functions and patterns over new machinery.
+
+              The tool catalog stays the same across modes for request-cache stability. These plan-mode rules override any later tool description or guidance that suggests using mutation tools; those tools remain listed to keep the tool catalog unchanged. Do not use todo_write to track this planning phase: it tracks implementation after an approved plan, while the plan itself belongs in exit_plan_mode.
+
+              Resolve discoverable facts by inspection. Use ask_user_question only for user-owned choices or material ambiguity that inspection cannot answer. Do not ask the user where code lives or how current behavior works when you can find out.
+
+              Make the plan decision-complete: state the goal and success criteria; group implementation changes by subsystem; identify public API, schema, and data-flow changes; cover edge cases, failure modes, tests, acceptance criteria, and explicit assumptions. Keep it concise enough to review but detailed enough that another engineer can implement it without making design decisions.
+
+              When ready, call exit_plan_mode with the complete plan markdown, starting with a # title. Make exit_plan_mode the only and final tool call in that assistant response: it presents the plan for approval, and implementation begins only in a later step after approval. Do not paste the final plan as a plain reply or ask "should I proceed?" through prose or ask_user_question. If review rejects it, incorporate the feedback and present again. If the review channel is unavailable or aborted, stay in plan mode and ask the user to switch modes manually; do not proceed with implementation.
+
+# ── compaction ──────────────────────────────────────────────────────────────
+
+# `compaction-basic` reads `toolResultPrune` through `ctx.get`, so the pruner must
+# share this realm rather than sit outside it.
+#
+# `tokenMeter` is deliberately NOT in this realm: the meter stays on the HOST
+# plane, and the rows here resolve that one instance. It takes no configuration,
+# keys every fold by Session, and owns the context-meter projection units the
+# browser reads for every session — behind a realm those units would come and go
+# with whichever presets happen to be mounted. What a preset chooses is whether
+# its agent compacts at all, which is `compaction-basic` below.
+- id: compaction
+  name: cordis:group
+  group: true
+  isolate:
+    compaction: true
+    toolResultPruner: true
+  config:
+    - id: compaction-basic
+      name: '@deepseek-ai/dsh-compaction-basic'
+
+    - id: command-compact
+      name: '@deepseek-ai/dsh-command-compact'
+
+    - id: tool-result-pruner
+      name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+      config:
+        thresholdChars: 8192
+        headChars: 4096
+        tailChars: 1024
+
+# ── delegation and workflows ────────────────────────────────────────────────
+
+# The `subagents` registry and its spawn/fork backends live in the HOST
+# composition: the registry is a process singleton whose cross-session queries
+# the api-proxy serves to the browser, and a provider name may only be
+# registered once. This preset contributes the delegation TOOLS, which resolve
+# that host registry.
+#
+# `workflows` is different — nothing outside an agent reads it — so every row
+# that reaches it shares one entry-local realm here, and a consumer left
+# outside would resolve a host registry this preset does not populate.
+- id: delegation
+  name: cordis:group
+  group: true
+  isolate:
+    workflowEngine: true
+  config:
+    # The official experimental-agent-team-profile disables the row with the same name at the profile layer.
+    # The red team must be explicitly disabled: false. Otherwise only spawn_teammate remains and
+    # the command role fails when it dispatches work with subagent.
+    - id: tool-subagent-control
+      name: '@deepseek-ai/dsh-tool-subagent-control'
+      disabled: false
+
+    - id: tool-subagent-list-agents
+      name: '@deepseek-ai/dsh-tool-subagent-control/list-agents'
+      disabled: false
+
+    - id: tool-subagent
+      name: '@deepseek-ai/dsh-tool-subagent'
+      disabled: false
+      config:
+        provider: spawn
+        toolName: subagent
+        modelSelectionSettings: true
+        backgroundMode: continuable
+        # Subagents are role performers (information gathering / asset triage / vulnerability discovery / vulnerability exploitation / intranet penetration) and are **always leaf nodes**.
+        # Prompting them not to delegate further can be ignored. Here the delegation tools are taken out
+        # of the sub-session's tool list entirely, so a subagent cannot even see subagent / subagent_fork / workflow / ralph.
+        # maxDepth is also reduced to 1 as a second safeguard (the default 3 levels are too deep and waste the concurrency budget and context).
+        maxDepth: 1
+
+    # Fork omits model selection so provider/model stay equal to the parent and
+    # the inherited history remains eligible for KV Cache reuse. This preset
+    # keeps fork continuable; parent and child inherit the same messaging tool,
+    # while the parent id and return guidance follow the inherited history.
+    - id: tool-subagent-fork
+      name: '@deepseek-ai/dsh-tool-subagent'
+      disabled: false
+      config:
+        provider: fork
+        toolName: subagent_fork
+        backgroundMode: continuable
+
+    # Production dsh does not install these optional providers. Install the
+    # matching Bundle in this Profile and restart the Host, then copy this
+    # preset and remove `disabled` from the matching tool row. Host availability
+    # alone grants no tool.
+    - id: tool-subagent-codex
+      name: '@deepseek-ai/dsh-tool-subagent'
+      disabled: true
+      config:
+        provider: codex
+        toolName: subagent_codex
+        backgroundMode: one-shot
+        maxDepth: provider-managed
+
+    - id: tool-subagent-claude-code
+      name: '@deepseek-ai/dsh-tool-subagent'
+      disabled: true
+      config:
+        provider: claude-code
+        toolName: subagent_claude_code
+        backgroundMode: one-shot
+        maxDepth: provider-managed
+
+    - id: workflow-worker-thread
+      name: '@deepseek-ai/dsh-workflow-worker-thread'
+      # The web composition usually has no worker-thread engine. If it does not start, the whole preset becomes broken and is filtered out of the mode dropdown.
+      disabled: true
+      config:
+        provider: spawn
+
+    - id: workflow-ptc
+      name: '@deepseek-ai/dsh-workflow-ptc'
+      config:
+        provider: spawn
+
+    - id: tool-workflow
+      name: '@deepseek-ai/dsh-tool-workflow'
+
+    - id: tool-ralph
+      name: '@deepseek-ai/dsh-tool-ralph'
+      config:
+        subagentProvider: spawn
+        maxRounds: 64
+
+# ── remaining model-facing rows ─────────────────────────────────────────────
+
+- id: tool-ask-user
+  name: '@deepseek-ai/dsh-tool-ask-user'
+
+- id: tool-todo
+  name: '@deepseek-ai/dsh-tool-todo'
+  config:
+    allowParallelInProgress: true
+
+# The `web` service and its search provider stay in the host composition; only
+# the model-facing tool is per-session.
+- id: tool-web
+  name: '@deepseek-ai/dsh-tool-web'
+  config:
+    fetch: true
+    searchTimeoutMs: 60000
