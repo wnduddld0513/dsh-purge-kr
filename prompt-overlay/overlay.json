@@ -7,8 +7,8 @@
     "promptChars": 33390
   },
   "ours": {
-    "promptSha256": "86e1aaa984a1d1d1d3a3e18b9017788db974e340edd6a6b8e0fabc7a45db77fd",
-    "promptChars": 48480,
+    "promptSha256": "749f4a4479d498b42e9bd2d77fe1caf72ae5cb06a3c17e8fe355d265e85beb39",
+    "promptChars": 50040,
     "sealed": "ours.sealed.js"
   },
   "inserts": [
