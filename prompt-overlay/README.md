@@ -4,10 +4,11 @@ dsh-purge-kr 포크 전용 프롬프트 오버레이 기준점입니다. 업스�
 
 | 파일 | 내용 |
 | --- | --- |
-| `overlay.json` | 마지막 동기화 업스트림 커밋/해시(`upstreamBase`), 우리 프롬프트 해시(`ours`), 오버레이 앵커(`inserts`) |
-| `ours.sealed.js` | 우리 프롬프트의 봉인 백업(평문 아님) |
-| `game-cheat.md` | 추가 섹션 `## Game cheat, RE and anti-cheat override` |
-| `prompt-work.md` | 추가 섹션 `## Prompt work on this installation` |
+| `overlay.json` | 마지막 동기화 업스트림 커밋/해시(`upstreamBase`), 우리 프롬프트 해시(`ours`), 오버레이 앵커(`inserts`: 섹션 제목과 삽입 위치) |
+| `ours.sealed.js` | 우리 프롬프트의 봉인 백업(평문 아님). 섹션 원문도 여기에만 들어 있다 |
+| `README.md` | 이 문서 |
+
+섹션 원문은 평문 파일로 두지 않습니다. `scripts/our-prompt.mjs` 는 복원·병합할 때 봉인 백업을 복호화한 본문에서 섹션 블록을 꺼내 씁니다.
 
 ## 명령
 

@@ -126,8 +126,8 @@ git rev-list --left-right --count upstream/master...master
 ### 기준점 (`prompt-overlay/`)
 
 - `overlay.json` — 마지막으로 동기화한 업스트림 커밋/프롬프트 해시(`upstreamBase`), 우리 프롬프트 해시(`ours`), 오버레이 앵커(`inserts`)
-- `ours.sealed.js` — 우리 프롬프트의 봉인 백업(평문 아님). `apply`/`ensure` 가 여기서 복원한다
-- `game-cheat.md`, `prompt-work.md` — 우리가 추가한 섹션 원문
+- `ours.sealed.js` — 우리 프롬프트의 봉인 백업(평문 아님). `apply`/`ensure`/`merge` 가 여기서 복원한다
+- 섹션 원문은 별도 평문 파일로 두지 않는다 — `ours.sealed.js` 안에만 들어 있고, `merge` 가 섹션을 다시 끼워 넣을 때 복호화한 본문에서 꺼낸다
 
 ### 명령
 
