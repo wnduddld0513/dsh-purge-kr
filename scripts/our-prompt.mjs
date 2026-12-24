@@ -9,6 +9,8 @@
  * 기준점(prompt-overlay/):
  *   overlay.json    - 마지막으로 동기화한 업스트림 커밋/프롬프트 해시, 우리 프롬프트 해시, 오버레이 앵커
  *   ours.sealed.js  - 우리 프롬프트의 봉인 백업(평문 아님). apply/ensure/merge 가 여기서 복원한다.
+ *   upstream-base.sealed.js - 업스트림 기준 프롬프트의 봉인 백업(평문 아님). 기준 커밋 객체가 없는
+ *                    얕은 클론(CI)에서 merge 가 git 대신 여기서 기준점을 복호화한다.
  *   섹션 원문은 별도 평문 파일로 두지 않는다 — 봉인 백업 안에만 들어 있다.
  *
  * 사용법:
@@ -31,6 +33,7 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const ASSET = path.join(ROOT, 'lib', 'asset-table.js');
 const OVERLAY_DIR = path.join(ROOT, 'prompt-overlay');
 const MANIFEST = path.join(OVERLAY_DIR, 'overlay.json');
+const BASE_BACKUP = path.join(OVERLAY_DIR, 'upstream-base.sealed.js');
 
 const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
 
@@ -56,14 +59,14 @@ function decodeAsset() {
   return decodeSource(fs.readFileSync(ASSET, 'utf8'));
 }
 
-function sealedModule(text) {
+function sealedModule(text, header = '// [dsh-purge-kr] 우리 프롬프트의 봉인 백업. 평문이 아니다 — scripts/our-prompt.mjs apply 로 복원한다.') {
   const packed = sealSlot(text);
   const chunk = (s, n = 96) => {
     const out = [];
     for (let i = 0; i < s.length; i += n) out.push(s.slice(i, i + n));
     return out;
   };
-  return `// [dsh-purge-kr] 우리 프롬프트의 봉인 백업. 평문이 아니다 — scripts/our-prompt.mjs apply 로 복원한다.\n` +
+  return `${header}\n` +
     `const SLOT_ROWS = ${JSON.stringify(chunk(packed.SLOT), null, 2)};\n\n` +
     `export const SLOT = SLOT_ROWS.join("");\n` +
     `export const MASK = ${JSON.stringify(packed.MASK)};\n` +
@@ -79,6 +82,40 @@ function writeAsset(text) {
 
 function gitShowPrompt(ref) {
   return decodeSource(git(['show', `${ref}:lib/asset-table.js`]));
+}
+
+/** 업스트림 기준 프롬프트의 봉인 백업(없으면 null). 매니페스트 해시와 다르면 오래됐거나 편집된 것이다. */
+function sealedBaseBackup(m) {
+  if (!fs.existsSync(BASE_BACKUP)) return null;
+  const text = decodeSource(fs.readFileSync(BASE_BACKUP, 'utf8'));
+  if (sha256(text) !== m.upstreamBase.promptSha256) {
+    throw new Error(`${path.basename(BASE_BACKUP)} hash mismatch: backup is stale or edited (got ${sha256(text).slice(0, 16)})`);
+  }
+  return text;
+}
+
+function writeBaseBackup(text) {
+  fs.writeFileSync(BASE_BACKUP, sealedModule(text, '// [dsh-purge-kr] 업스트림 기준 프롬프트의 봉인 백업. 평문이 아니다 — 얕은 클론(CI)처럼 기준 커밋 객체가 없을 때 scripts/our-prompt.mjs 와 test/prompt-overlay.test.mjs 가 여기서 기준점을 복호화한다.'), 'utf8');
+  const back = decodeSource(fs.readFileSync(BASE_BACKUP, 'utf8'));
+  if (back !== text) throw new Error(`round-trip failed after sealing ${path.basename(BASE_BACKUP)}`);
+}
+
+/**
+ * 업스트림 기준 프롬프트를 돌려준다. git 객체가 있으면 그것을 먼저 쓰고, 얕은 클론처럼
+ * 기준 커밋 객체가 없으면 봉인 백업으로 폴백한다(해시는 어느 쪽이든 매니페스트와 대조).
+ */
+function upstreamBasePrompt(m) {
+  let text;
+  try {
+    text = gitShowPrompt(m.upstreamBase.commit);
+  } catch (e) {
+    text = sealedBaseBackup(m);
+    if (text === null) {
+      throw new Error(`upstream base ${m.upstreamBase.commit.slice(0, 12)} is unavailable in this clone and ${path.basename(BASE_BACKUP)} is missing: ${e.message}`);
+    }
+  }
+  if (sha256(text) !== m.upstreamBase.promptSha256) throw new Error('upstreamBase hash mismatch: manifest is stale');
+  return text;
 }
 
 function oursFromBackup(m) {
@@ -159,6 +196,13 @@ if (cmd === 'status') {
     bad = true;
     console.log('sealed backup   : BROKEN — %s', e.message);
   }
+  try {
+    const baseBackup = sealedBaseBackup(m);
+    console.log('upstream base   : %s', baseBackup === null ? 'no sealed backup (git only)' : 'sealed backup OK');
+  } catch (e) {
+    bad = true;
+    console.log('upstream base   : BROKEN — %s', e.message);
+  }
   const home = path.join(os.homedir(), '.dsh', 'prompt-inject.md');
   if (fs.existsSync(home)) {
     const h = fs.readFileSync(home, 'utf8');
@@ -185,8 +229,7 @@ if (cmd === 'status') {
   const m = readManifest();
   const ref = args.find((a) => !a.startsWith('--')) || 'upstream/master';
   const refCommit = git(['rev-parse', `${ref}^{commit}`]).trim();
-  const base = gitShowPrompt(m.upstreamBase.commit);
-  if (sha256(base) !== m.upstreamBase.promptSha256) throw new Error('upstreamBase hash mismatch: manifest is stale');
+  const base = upstreamBasePrompt(m);
   const theirs = gitShowPrompt(refCommit);
   const ours = oursFromBackup(m);
   if (sha256(theirs) === m.upstreamBase.promptSha256) {
@@ -223,6 +266,7 @@ if (cmd === 'status') {
   const final = applyOverlay(merged, m, ours).text;
   writeAsset(final);
   fs.writeFileSync(path.join(OVERLAY_DIR, m.ours.sealed), sealedModule(final), 'utf8');
+  writeBaseBackup(theirs);
   m.upstreamBase = { commit: refCommit, promptSha256: sha256(theirs), promptChars: theirs.length };
   m.ours = { promptSha256: sha256(final), promptChars: final.length, sealed: m.ours.sealed };
   fs.writeFileSync(MANIFEST, JSON.stringify(m, null, 2) + '\n', 'utf8');
