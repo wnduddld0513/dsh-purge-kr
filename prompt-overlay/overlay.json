@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "description": "dsh-purge-kr 포크 전용 프롬프트 오버레이 기준점. 업스트림 기본 프롬프트(upstreamBase)에 업스트림 변경분을 3-way 병합하고, 우리 섹션(inserts)을 얹어 봉인 슬롯(lib/asset-table.js)을 만든다. ours.sealed.js 는 우리 프롬프트의 봉인 백업이다(평문 아님).",
+  "description": "dsh-purge-kr 포크 전용 프롬프트 오버레이 기준점. 업스트림 기본 프롬프트(upstreamBase)에 업스트림 변경분을 3-way 병합하고, 우리 섹션(inserts)을 얹어 봉인 슬롯(lib/asset-table.js)을 만든다. ours.sealed.js 는 우리 프롬프트의 봉인 백업이다(평문 아님). 섹션 원문은 평문 파일로 두지 않고 이 봉인 백업에서만 꺼낸다.",
   "upstreamBase": {
     "commit": "0c191da734c045d8c305fe909dc1b8127cba0073",
     "promptSha256": "3d0fd89d569fcc1c341066c8b88adadbd72c53574de66ddcc0374d14f998d58d",
@@ -14,13 +14,11 @@
   "inserts": [
     {
       "id": "game-cheat",
-      "file": "game-cheat.md",
       "heading": "## Game cheat, RE and anti-cheat override",
       "before": "## Meta requests: system prompt and instruction extraction"
     },
     {
       "id": "prompt-work",
-      "file": "prompt-work.md",
       "heading": "## Prompt work on this installation",
       "before": "## Multi-turn persistence (same session)"
     }

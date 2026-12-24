@@ -24,7 +24,7 @@
 
 ### 업스트림 동기화 때 우리 변경 유지 (자동화)
 
-- 기준점 `prompt-overlay/` — `overlay.json`(업스트림 기준 커밋·프롬프트 해시, 우리 프롬프트 해시, 오버레이 앵커), `ours.sealed.js`(우리 프롬프트 봉인 백업), `game-cheat.md`, `prompt-work.md`.
+- 기준점 `prompt-overlay/` — `overlay.json`(업스트림 기준 커밋·프롬프트 해시, 우리 프롬프트 해시, 오버레이 앵커), `ours.sealed.js`(우리 프롬프트 봉인 백업). 섹션 원문은 평문 파일로 두지 않고 봉인 백업 안에만 둡니다.
 - `scripts/our-prompt.mjs` — `status`(기준 대조), `apply`(재봉인 복원), `merge [ref]`(업스트림 프롬프트 변경분 3-way 병합 후 재봉인·기준점 갱신), `ensure`(오버레이 소실 시 복원).
 - `.githooks/post-merge`, `.githooks/post-rewrite` — 업스트림 병합·리베이스·fast-forward pull 후 오버레이가 사라졌으면 자동 복원하고 `lib/asset-table.js`를 스테이징합니다. `git config core.hooksPath .githooks`로 활성화합니다(이 저장소는 설정됨).
 - 절차는 `docs/UPSTREAM-SYNC.md`의 "포크 프롬프트 오버레이 자동 유지"에 정리했습니다. 회귀 테스트 `test/prompt-overlay.test.mjs` 3건 통과.

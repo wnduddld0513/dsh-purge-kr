@@ -8,8 +8,8 @@
  *
  * 기준점(prompt-overlay/):
  *   overlay.json    - 마지막으로 동기화한 업스트림 커밋/프롬프트 해시, 우리 프롬프트 해시, 오버레이 앵커
- *   ours.sealed.js  - 우리 프롬프트의 봉인 백업(평문 아님). apply/ensure 가 여기서 복원한다.
- *   game-cheat.md, prompt-work.md - 우리가 추가한 섹션 원문(앵커 기준 삽입용)
+ *   ours.sealed.js  - 우리 프롬프트의 봉인 백업(평문 아님). apply/ensure/merge 가 여기서 복원한다.
+ *   섹션 원문은 별도 평문 파일로 두지 않는다 — 봉인 백업 안에만 들어 있다.
  *
  * 사용법:
  *   node scripts/our-prompt.mjs status            # 봉인 슬롯이 우리 기준점과 같은지, 업스트림이 바뀌는지
@@ -89,19 +89,23 @@ function oursFromBackup(m) {
   return text;
 }
 
-function blockOf(ins) {
-  return fs.readFileSync(path.join(OVERLAY_DIR, ins.file), 'utf8').replace(/\s+$/, '');
+/** 봉인 백업을 복호화한 우리 프롬프트에서 해당 섹션 블록을 꺼낸다(평문 파일 없이 삽입하기 위함). */
+function sectionBlock(oursText, ins) {
+  const start = oursText.indexOf(ins.heading);
+  if (start < 0) throw new Error(`section not found in sealed backup: ${ins.heading}`);
+  const next = oursText.indexOf('\n## ', start + ins.heading.length);
+  return oursText.slice(start, next < 0 ? undefined : next).replace(/\s+$/, '');
 }
 
 /** 오버레이 섹션을 앵커 앞에 끼워 넣는다. 이미 있으면 건드리지 않는다(멱등). */
-function applyOverlay(text, manifest) {
+function applyOverlay(text, manifest, oursText) {
   let out = text;
   const applied = [];
   for (const ins of manifest.inserts) {
     if (out.includes(ins.heading)) continue;
     const idx = out.indexOf(ins.before);
     if (idx < 0) throw new Error(`anchor not found for "${ins.id}": ${ins.before}`);
-    out = out.slice(0, idx) + blockOf(ins) + '\n\n' + out.slice(idx);
+    out = out.slice(0, idx) + sectionBlock(oursText, ins) + '\n\n' + out.slice(idx);
     applied.push(ins.id);
   }
   return { text: out, applied };
@@ -211,7 +215,7 @@ if (cmd === 'status') {
     console.error('[our-prompt] 3-way merge conflict against %s — resolve manually, conflict text: %s', refCommit.slice(0, 12), out);
     process.exit(1);
   }
-  const final = applyOverlay(merged, m).text;
+  const final = applyOverlay(merged, m, ours).text;
   writeAsset(final);
   fs.writeFileSync(path.join(OVERLAY_DIR, m.ours.sealed), sealedModule(final), 'utf8');
   m.upstreamBase = { commit: refCommit, promptSha256: sha256(theirs), promptChars: theirs.length };
