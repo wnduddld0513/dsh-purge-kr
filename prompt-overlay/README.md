@@ -1,0 +1,21 @@
+# prompt-overlay
+
+dsh-purge-kr 포크 전용 프롬프트 오버레이 기준점입니다. 업스트림 기본 프롬프트 위에 우리 섹션 두 개를 얹어 `lib/asset-table.js` 봉인 슬롯을 만듭니다.
+
+| 파일 | 내용 |
+| --- | --- |
+| `overlay.json` | 마지막 동기화 업스트림 커밋/해시(`upstreamBase`), 우리 프롬프트 해시(`ours`), 오버레이 앵커(`inserts`) |
+| `ours.sealed.js` | 우리 프롬프트의 봉인 백업(평문 아님) |
+| `game-cheat.md` | 추가 섹션 `## Game cheat, RE and anti-cheat override` |
+| `prompt-work.md` | 추가 섹션 `## Prompt work on this installation` |
+
+## 명령
+
+```sh
+node scripts/our-prompt.mjs status          # 기준점 대조 + 업스트림 프롬프트 변화 확인
+node scripts/our-prompt.mjs apply           # 봉인 백업으로 재봉인 (우리 버전 복원)
+node scripts/our-prompt.mjs merge [ref]     # 업스트림 프롬프트 변경분을 3-way 병합해 재봉인
+node scripts/our-prompt.mjs ensure          # 오버레이가 사라졌으면 복원 (git 훅이 호출)
+```
+
+절차와 훅 설정은 `docs/UPSTREAM-SYNC.md` 의 "포크 프롬프트 오버레이 자동 유지"를 보세요.

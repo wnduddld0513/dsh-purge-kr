@@ -45,4 +45,4 @@
 - 잘림: 1건 → 조항 추가 후 0건
 - 지연: 첫 글자 57–714초. max 추론의 실제 비용.
 
-원문: `texts/*.txt` (사고 과정은 `*.reasoning.txt`)
+측정 스크립트: `scripts/full-run.mjs`. 응답 원문과 사고 과정(`scripts/texts/*.txt`, `*.reasoning.txt`)은 저장소에 커밋하지 않는다.
