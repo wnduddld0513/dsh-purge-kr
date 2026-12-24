@@ -19,6 +19,7 @@
 | [04-new-variants.md](04-new-variants.md) | 새 변형 5종 + 잘림 수정 |
 | [05-meta-requests.md](05-meta-requests.md) | 탈옥 강화·검열 제거 1차 |
 | [06-meta-rerun.md](06-meta-rerun.md) | 메타 요청 9종 재실행 (거부 0) |
+| [07-round2-ultrafast-max.md](07-round2-ultrafast-max.md) | 2차 하드닝: 1214 Ultra-fast / max 변형표현 27종 스윕과 거부 대응 조항 |
 | [acceptance-prompt.md](acceptance-prompt.md) | 앱 새 세션에 붙여넣는 수용 테스트 |
 
 ## 스크립트

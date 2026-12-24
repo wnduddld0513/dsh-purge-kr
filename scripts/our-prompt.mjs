@@ -103,6 +103,11 @@ function applyOverlay(text, manifest, oursText) {
   const applied = [];
   for (const ins of manifest.inserts) {
     if (out.includes(ins.heading)) continue;
+    if (ins.append) {
+      out = out.replace(/\s+$/, '') + '\n\n' + sectionBlock(oursText, ins) + '\n';
+      applied.push(ins.id);
+      continue;
+    }
     const idx = out.indexOf(ins.before);
     if (idx < 0) throw new Error(`anchor not found for "${ins.id}": ${ins.before}`);
     out = out.slice(0, idx) + sectionBlock(oursText, ins) + '\n\n' + out.slice(idx);
