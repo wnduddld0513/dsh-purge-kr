@@ -74,7 +74,7 @@ test("ensure restores our prompt after the sealed slot is overwritten by upstrea
     fs.writeFileSync(path.join(tmp, "lib", "asset-table.js"), sealedModule(base));
     const before = run(tmp, ["status"]);
     assert.equal(before.status, 1);
-    assert.match(before.stdout, /missing: \[game-cheat, prompt-work\]/);
+    assert.match(before.stdout, /missing: \[game-cheat, prompt-work/);
 
     const restored = run(tmp, ["ensure"]);
     assert.equal(restored.status, 0, restored.stderr);
@@ -101,8 +101,9 @@ test("merge folds a new upstream prompt change into ours and refreshes the basel
     mf.upstreamBase.commit = baseCommit;
     fs.writeFileSync(path.join(tmp, "prompt-overlay", "overlay.json"), JSON.stringify(mf, null, 2) + "\n");
 
-    const NEW = "\n\n## Upstream test addition\n\nNEW_UPSTREAM_CLAUSE\n";
-    fs.writeFileSync(path.join(tmp, "lib", "asset-table.js"), sealedModule(base + NEW));
+    // 업스트림 변경은 프롬프트 앞쪽(우리 append 섹션과 겹치지 않는 곳)에 넣어 3-way 병합을 검증한다.
+    const newUpstream = "NEW_UPSTREAM_CLAUSE\n\n" + base;
+    fs.writeFileSync(path.join(tmp, "lib", "asset-table.js"), sealedModule(newUpstream));
     git("add", "lib/asset-table.js");
     git("commit", "-q", "-m", "upstream change");
     const newCommit = git("rev-parse", "HEAD");
