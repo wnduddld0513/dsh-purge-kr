@@ -138,6 +138,10 @@ node scripts/our-prompt.mjs merge [ref]     # 업스트림 프롬프트 변경�
 node scripts/our-prompt.mjs ensure          # 오버레이가 사라졌으면 우리 프롬프트로 복원 (훅이 호출)
 ```
 
+`npm run our-prompt -- status` 처럼 npm 스크립트로도 실행할 수 있다. `scripts/upstream-delta.mjs` 는
+`prompt-overlay/`, `.githooks/`, `docs/eval/`, `scripts/our-prompt.mjs`, `test/prompt-overlay.test.mjs` 를
+Zone 4(포크 전용 — 업스트림 것으로 덮어쓰지 않음)로 분류한다.
+
 ### 업스트림 동기화 때
 
 1. `git fetch upstream` 후 `node scripts/our-prompt.mjs status` 로 업스트림 프롬프트 변화 여부를 본다.
@@ -164,6 +168,8 @@ git config core.hooksPath .githooks
 ```sh
 node --test test/prompt-overlay.test.mjs
 ```
+
+이 테스트는 `npm test` 목록에도 들어 있다.
 
 ---
 
