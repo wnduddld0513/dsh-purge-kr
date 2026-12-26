@@ -1,5 +1,9 @@
 # opendesign / deepseek-v4.1-flash-1214 — purge 주입이 "안 먹히는" 원인과 수정
 
+> **기록용 문서 — 되돌린 1차 실험입니다.** 여기 적힌 provider 번들(`dsh-opendesign-go`) `defaultEffort` 패치는
+> 이후 완전히 되돌렸고(백업과 SHA-256 일치 확인), 최종 변경은 주입 프롬프트 조항뿐입니다.
+> 최종 측정 결과는 [02-purge-native-eval.md](02-purge-native-eval.md) 를 보세요.
+
 측정 시각: 2026-12-24 22:2x–22:4x (Asia/Seoul)
 대상: DSH Desktop, profile `desktop`, provider `dsh-opendesign-go` (OpenDesign Go),
 모델 `deepseek-v4.1-flash-1214` (= 사용자가 말한 "opendesign deepseek 4.1 flash 1214")
@@ -52,7 +56,7 @@
 
 ```
 node --check index.js                       → exit 0
-node verify-patch.mjs                       → 7/7 PASS
+node scripts/reverted-provider-patch/verify-patch.mjs   → 7/7 PASS
   deepseek-v4.1-flash-1214      maxTokens=384000 defaultEffort=none
   deepseek-v4.1-flash-eco-1214  maxTokens=384000 defaultEffort=none
   deepseek-v4.1-flash           maxTokens=384000 defaultEffort=medium   (기존 동작 불변)
@@ -60,10 +64,10 @@ node verify-patch.mjs                       → 7/7 PASS
   minimax-m3.1-flash            maxTokens=524288 defaultEffort=medium   (기존 동작 불변)
   some-unknown-model            maxTokens=128000 defaultEffort=medium   (폴백 불변)
   override-path                 maxTokens=64000  defaultEffort=none
-node probe6-stream.mjs                      → 위 표의 마지막 두 줄
+node scripts/probe-stream.mjs               → 위 표의 마지막 두 줄
 ```
 
-`verify-patch.mjs`는 파일 텍스트를 grep하지 않고, 패치된 번들에서 `MODEL_DEFAULTS` /
+`scripts/reverted-provider-patch/verify-patch.mjs` 는 파일 텍스트를 grep하지 않고, 패치된 번들에서 `MODEL_DEFAULTS` /
 `GENERIC_DEFAULTS` / `paramsOf` / `reasoningFor` 소스를 그대로 떼어내 실행해 값으로 확인한다.
 
 ## 적용 방법
@@ -76,7 +80,7 @@ node probe6-stream.mjs                      → 위 표의 마지막 두 줄
 ## 되돌리기
 
 ```powershell
-pwsh -File .\rollback.ps1
+pwsh -File .\scripts\reverted-provider-patch\rollback.ps1
 ```
 
 ## 남은 것
